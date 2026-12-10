@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, waLink } from '../config/site';
+
+const c = site.contact;
+const mapQ = encodeURIComponent(`${c.address}`);
+const socials = [
+  { key: 'instagram', url: site.social.instagram, label: 'Instagram' },
+  { key: 'facebook', url: site.social.facebook, label: 'Facebook' },
+  { key: 'linkedin', url: site.social.linkedin, label: 'LinkedIn' },
+  { key: 'youtube', url: site.social.youtube, label: 'YouTube' },
+].filter((s) => s.url);
+---
+<Base title="Contact" description="Contact Pandit Chai for franchise enquiries, party orders, partnerships or general questions. Call, WhatsApp or write to us.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Taste of Relaxation</span>
+      <h1 class="h-display" data-reveal>We'd love to <em class="accent">hear from you.</em></h1>
+      <p class="lead" data-reveal>Franchise enquiries, party orders, partnerships or a simple hello. We usually respond within 24 to 48 hours.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <div class="grid-3" style="grid-template-columns:1fr 1fr">
+          <a class="card" href={`tel:${c.phone}`} data-reveal><div class="pillar" style="padding:0;border:0;background:none"><div class="ic"><Icon name="phone" /></div></div><h3 class="h-card" style="font-size:1.05rem">Call</h3><p>{c.phoneDisplay}</p></a>
+          <a class="card" href={waLink()} target="_blank" rel="noopener noreferrer" data-reveal><div class="pillar" style="padding:0;border:0;background:none"><div class="ic"><Icon name="whatsapp" /></div></div><h3 class="h-card" style="font-size:1.05rem">WhatsApp</h3><p>Chat with the team</p></a>
+          <a class="card" href={`mailto:${c.email}`} data-reveal><div class="pillar" style="padding:0;border:0;background:none"><div class="ic"><Icon name="mail" /></div></div><h3 class="h-card" style="font-size:1.05rem">Email</h3><p style="word-break:break-all">{c.email}</p></a>
+          <a class="card" href={`tel:${c.partyPhone}`} data-reveal><div class="pillar" style="padding:0;border:0;background:none"><div class="ic"><Icon name="cup" /></div></div><h3 class="h-card" style="font-size:1.05rem">Party orders</h3><p>{c.partyPhoneDisplay}</p></a>
+        </div>
+        <div class="card" data-reveal>
+          <span class="eyebrow">Head office</span>
+          <h3 class="h-card" style="margin-top:.8rem">{c.company}</h3>
+          <p>{c.address}</p>
+          <div class="socials">
+            {socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}><Icon name={s.key} /></a>)}
+          </div>
+        </div>
+        <div class="frame frame--wide" data-reveal style="border:1px solid var(--line)">
+          <iframe title="Pandit Chai head office on Google Maps" src={`https://www.google.com/maps?q=${mapQ}&z=15&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.9)"></iframe>
+        </div>
+        <a class="link-arrow" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`}><Icon name="directions" /> Get directions to the head office</a>
+      </div>
+      <div data-reveal="right"><EnquiryForm kind="contact" /></div>
+    </div>
+  </section>
+</Base>

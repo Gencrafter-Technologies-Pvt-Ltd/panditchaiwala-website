@@ -1,0 +1,15 @@
+---
+import t from '../data/testimonials.json';
+---
+<div class="quotes">
+  {t.items.map((q, i) => (
+    <figure class="quote" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+      <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p>“{q.text}”</p>
+      <footer>
+        <span class="avatar" aria-hidden="true">{q.name[0]}</span>
+        <div><b>{q.name}</b><small>{q.place}</small></div>
+      </footer>
+    </figure>
+  ))}
+</div>

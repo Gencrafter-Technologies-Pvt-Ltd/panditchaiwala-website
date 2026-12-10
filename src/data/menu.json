@@ -1,0 +1,98 @@
+{
+  "_note": "Prices in rupees, from the Pandit Chai menu board. 'sizes' = size/price pairs. 'badge' shows a pill on the card. Image = file name (without .webp) in public/img/menu/.",
+  "categories": [
+    {
+      "id": "hot",
+      "name": "Hot Beverages",
+      "blurb": "Kulhad chai and calm cups, brewed fresh.",
+      "items": [
+        { "name": "Jaggery Chai", "image": "jaggery-chai", "sizes": { "S": 20, "M": 25, "L": 30 }, "desc": "Chai sweetened the old way, with gur." },
+        { "name": "Ginger Chai", "image": "ginger-chai", "sizes": { "S": 25, "M": 30, "L": 35 }, "desc": "Fresh ginger, a little fire, a lot of comfort." },
+        { "name": "Pandit Chai Special", "image": "pandit-chai-special", "price": 35, "badge": "Must try", "desc": "Our signature kulhad chai, finished with saffron." },
+        { "name": "Sugarless Chai", "image": "sugarless-chai", "price": 30, "desc": "All the chai, none of the sugar." },
+        { "name": "Ginger Sugarless Chai", "image": "ginger-sugarless-chai", "price": 35, "desc": "Ginger-forward and unsweetened." },
+        { "name": "Black Tea", "image": "black-tea", "price": 25, "desc": "Clear, bold and simple." },
+        { "name": "Lemon Tea", "image": "lemon-tea", "price": 25, "desc": "Light, bright and refreshing." },
+        { "name": "Lemon Tea with Chia Seeds", "image": "lemon-tea-with-chia-seeds", "price": 30, "desc": "Lemon tea with a chia-seed lift." },
+        { "name": "Lemon Ginger Tea", "image": "lemon-ginger-tea", "price": 30, "desc": "Zesty lemon with a ginger warmth." },
+        { "name": "Honey Lemon Tea", "image": "honey-lemon-tea", "price": 30, "desc": "Soft honey, sharp lemon." },
+        { "name": "Green Tea", "image": "green-tea", "price": 30, "desc": "A clean, gentle cup." },
+        { "name": "Badam Milk", "image": "badam-milk", "price": 40, "desc": "Warm almond milk, rich and smooth." },
+        { "name": "Boost", "image": "boost", "price": 40, "desc": "The malty childhood favourite, hot." }
+      ]
+    },
+    {
+      "id": "cold",
+      "name": "Cold Beverages",
+      "blurb": "Shakes and coolers for a hot afternoon.",
+      "items": [
+        { "name": "Mango Milkshake", "image": "mango-milkshake", "price": 69, "desc": "Thick, golden and mango-first." },
+        { "name": "Banana Milkshake", "image": "banana-milkshake", "price": 69, "desc": "Creamy banana, chilled." },
+        { "name": "Chocolate Milkshake", "image": "chocolate-milkshake", "price": 79, "desc": "Chocolate-swirled and indulgent." },
+        { "name": "Oreo Milkshake", "image": "oreo-milkshake", "price": 89, "desc": "Cookies and cream, blended thick." },
+        { "name": "Jal Jeera", "image": "jal-jeera", "price": 35, "desc": "Tangy, spiced and cooling." },
+        { "name": "Buttermilk", "image": "buttermilk", "price": 35, "desc": "Chilled, lightly spiced chaas." },
+        { "name": "Lime Juice", "image": "lime-juice", "price": 35, "desc": "Fresh nimbu pani." },
+        { "name": "Lime Soda", "image": "lime-soda", "price": 40, "desc": "Lime with a fizz." }
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "blurb": "For the days that need a different kind of warm.",
+      "items": [
+        { "name": "Coffee", "image": "coffee", "sizes": { "R": 25, "L": 35 }, "desc": "Hot, milky and familiar." },
+        { "name": "Pandit Chai Spl Cold Coffee", "image": "pandit-chai-spl-cold-coffee", "sizes": { "R": 69, "L": 89 }, "badge": "House special", "desc": "Cold coffee with a chocolate-drizzle finish." }
+      ]
+    },
+    {
+      "id": "snacks",
+      "name": "Snacks",
+      "blurb": "What goes with chai. Everything on this list.",
+      "items": [
+        { "name": "Plain Maggi", "image": "plain-maggi", "price": 50, "desc": "The classic bowl." },
+        { "name": "Cheese Maggi", "image": "cheese-maggi", "price": 60, "desc": "Maggi, generously cheesy." },
+        { "name": "Veg Masala Maggi", "image": "veg-masala-maggi", "price": 70, "desc": "Loaded with vegetables and masala." },
+        { "name": "Veg Sandwich", "image": "veg-sandwich", "price": 69, "desc": "Grilled and crisp." },
+        { "name": "Chilly Cheese Sandwich", "image": "chilly-cheese-sandwich", "price": 79, "desc": "Green chilli, melted cheese." },
+        { "name": "Paneer Sandwich", "image": "paneer-sandwich", "price": 89, "desc": "Spiced paneer, grilled golden." },
+        { "name": "Corn Cheese Sandwich", "image": "corn-cheese-sandwich", "price": 79, "desc": "Sweet corn and cheese." },
+        { "name": "French Fries", "image": "french-fries", "price": 69, "desc": "Hot, salted and crisp." },
+        { "name": "Peri Peri Fries", "image": "peri-peri-fries", "price": 79, "desc": "Fries dusted with peri peri." },
+        { "name": "Cheesy Fries", "image": "cheesy-fries", "price": 79, "desc": "Fries under a cheese blanket." },
+        { "name": "Bun Maska", "image": "bun-maska", "price": 45, "badge": "Chai's best friend", "desc": "Soft bun, generous butter." },
+        { "name": "Samosa", "image": "samosa", "price": 25, "desc": "Crisp, hot, spiced potato." },
+        { "name": "Vada Pav", "image": "vada-pav", "price": 40, "desc": "Mumbai's favourite, done right." }
+      ]
+    },
+    {
+      "id": "momos",
+      "name": "Momos",
+      "blurb": "Steamed, soft and served with a fiery dip.",
+      "items": [
+        { "name": "Steamed Veg Momos (8 pcs)", "image": "steamed-veg-momos-8-pcs", "price": 79, "desc": "Eight steamed veg momos with chutney." },
+        { "name": "Steamed Paneer Momos (8 pcs)", "image": "steamed-paneer-momos-8-pcs", "price": 89, "desc": "Eight steamed paneer momos with chutney." }
+      ]
+    },
+    {
+      "id": "juices",
+      "name": "Juices",
+      "blurb": "Fresh and fruit-forward.",
+      "items": [
+        { "name": "Mosambi", "image": "mosambi", "price": 59, "desc": "Sweet-lime juice." },
+        { "name": "Orange", "image": "orange", "price": 59, "desc": "Bright orange juice." },
+        { "name": "Watermelon", "image": "watermelon", "price": 59, "desc": "Cooling watermelon juice." }
+      ]
+    },
+    {
+      "id": "combos",
+      "name": "Combos",
+      "blurb": "Chai plus a bite. The best value on the board.",
+      "items": [
+        { "name": "Chai + Samosa Combo", "image": "chai-and-samosa-combo", "price": 40, "badge": "Value", "desc": "A kulhad chai and a hot samosa." },
+        { "name": "Chai + Bun Maska", "image": "chai-and-bun-maska", "price": 55, "badge": "Value", "desc": "A kulhad chai and a buttery bun." },
+        { "name": "Chai + Vada Pav", "image": "chai-and-vada-pav", "price": 55, "badge": "Value", "desc": "A kulhad chai and a vada pav." }
+      ]
+    }
+  ]
+}

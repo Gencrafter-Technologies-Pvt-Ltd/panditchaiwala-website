@@ -1,0 +1,25 @@
+{
+  "name": "panditchai-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pandit Chai - Taste of Relaxation. Static marketing site (no database, no backend).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "images": "python scripts/optimize-images.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "astro": "^5.14.0",
+    "leaflet": "^1.9.4",
+    "motion": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.12",
+    "typescript": "^5.6.0"
+  }
+}

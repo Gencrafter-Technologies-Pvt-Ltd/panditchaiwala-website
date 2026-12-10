@@ -1,0 +1,14 @@
+---
+import { site } from '../config/site';
+---
+<div class="stats" data-reveal>
+  {site.stats.map((s) => (
+    <div class="stat">
+      {s.verified
+        ? <b data-count={s.value} data-suffix={s.suffix}>0<em>{s.suffix}</em></b>
+        : <b>{s.value}<em>{s.suffix}</em></b>}
+      <span>{s.label}</span>
+      <small>{s.note}</small>
+    </div>
+  ))}
+</div>

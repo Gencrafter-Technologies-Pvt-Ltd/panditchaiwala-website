@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { u, img } from '../lib/url';
+---
+<Base title="Page not found">
+  <section class="page-hero" style="min-height:80svh;display:grid;align-content:center">
+    <div class="wrap" style="text-align:center">
+      <img src={img('menu/sugarless-chai.webp')} alt="" width="160" height="160" style="margin:0 auto 1.5rem;border-radius:50%;width:140px;height:140px;object-fit:cover" />
+      <span class="eyebrow" style="justify-content:center">Error 404</span>
+      <h1 class="h-display" style="margin:1rem auto 0;max-width:14ch">This cup is <em class="accent">empty.</em></h1>
+      <p class="lead center" style="margin-top:1.2rem">The page you were looking for has moved, or never existed. Let's get you back to the good stuff.</p>
+      <div class="hero__cta" style="justify-content:center">
+        <a class="btn" href={u('/')}>Back to home <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={u('/menu')}>See the menu</a>
+      </div>
+    </div>
+  </section>
+</Base>

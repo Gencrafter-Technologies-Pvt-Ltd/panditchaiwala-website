@@ -1,0 +1,103 @@
+{
+  "_howto": "ADD AN OUTLET: copy one block, change the values, save. 'lat'/'lng' come from Google Maps (right-click the shop > the first line of the menu). Only entries with \"verified\": true are shown to visitors. Entries with \"verified\": false are placeholders and appear only on /find-a-cafe?demo=1 for previewing.",
+  "outlets": [
+    {
+      "id": "palghar-hq",
+      "name": "Pandit Chai - Head Office, Palghar",
+      "type": "Head Office",
+      "address": "#307, 3rd floor, Bafna Centrum business park, Near SD Kadam School",
+      "city": "Palghar",
+      "state": "Maharashtra",
+      "pincode": "401404",
+      "lat": 19.6983,
+      "lng": 72.7711,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": true
+    },
+    {
+      "id": "palghar-parshwanath",
+      "name": "Pandit Chai - Palghar",
+      "type": "Cafe",
+      "address": "Shop No. 23, Parshwanath-9, next to BIDCO",
+      "city": "Palghar",
+      "state": "Maharashtra",
+      "pincode": "401404",
+      "lat": 19.6968,
+      "lng": 72.7694,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": true
+    },
+    {
+      "id": "demo-andheri",
+      "name": "Pandit Chai - Mumbai Andheri",
+      "type": "Cafe",
+      "address": "Andheri West",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "pincode": "400058",
+      "lat": 19.1363,
+      "lng": 72.8277,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": false
+    },
+    {
+      "id": "demo-thane",
+      "name": "Pandit Chai - Thane",
+      "type": "Cafe",
+      "address": "Ghodbunder Road",
+      "city": "Thane",
+      "state": "Maharashtra",
+      "pincode": "400607",
+      "lat": 19.2653,
+      "lng": 72.9686,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": false
+    },
+    {
+      "id": "demo-pune",
+      "name": "Pandit Chai - Pune FC Road",
+      "type": "Cafe",
+      "address": "Fergusson College Road",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "pincode": "411004",
+      "lat": 18.5236,
+      "lng": 73.841,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": false
+    },
+    {
+      "id": "demo-nashik",
+      "name": "Pandit Chai - Nashik",
+      "type": "Cafe",
+      "address": "College Road",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "pincode": "422005",
+      "lat": 20.0063,
+      "lng": 73.759,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": false
+    },
+    {
+      "id": "demo-ahmedabad",
+      "name": "Pandit Chai - Ahmedabad",
+      "type": "Cafe",
+      "address": "SG Highway",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "pincode": "380015",
+      "lat": 23.0395,
+      "lng": 72.5066,
+      "phone": "+917020300500",
+      "hours": "",
+      "verified": false
+    }
+  ]
+}

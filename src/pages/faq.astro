@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/url';
+import { site, waLink } from '../config/site';
+import faqs from '../data/faqs.json';
+
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title="FAQ" description="Straight answers on Pandit Chai franchise cost, outlet models, training, set-up and how to get started." jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Need a hand?</span>
+      <h1 class="h-display" data-reveal>Frequently asked <em class="accent">questions.</em></h1>
+      <p class="lead" data-reveal>Straight answers on franchise cost, models, training and how to get started with Pandit Chai.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0" id="faq-app">
+    <div class="wrap split" style="align-items:start;grid-template-columns:1.5fr 1fr">
+      <div>
+        <label class="menu-search" style="display:block;margin:0 0 1.2rem">
+          <span class="sr-only">Search the FAQ</span>
+          <Icon name="search" />
+          <input type="search" id="faq-q" placeholder="Search questions" style="width:100%;padding-block:.85rem" autocomplete="off" class="input" />
+        </label>
+        <div class="faq" data-reveal>
+          {faqs.items.map((f) => (
+            <details data-text={(f.q + ' ' + f.a).toLowerCase()}><summary>{f.q}<i></i></summary><div class="ans">{f.a}</div></details>
+          ))}
+        </div>
+        <p class="empty" id="faq-empty" hidden>No match. Try a different word, or ask us directly.</p>
+      </div>
+      <aside class="card" style="position:sticky;top:calc(var(--header-h) + 1.5rem)" data-reveal="right">
+        <h2 class="h-card">Still stuck?</h2>
+        <p>Call or message us for a detailed walkthrough of cost, models and set-up.</p>
+        <div class="stack" style="margin-top:1.4rem">
+          <a class="btn" href={`tel:${site.contact.phone}`} style="width:100%"><Icon name="phone" /> {site.contact.phoneDisplay}</a>
+          <a class="btn btn--green" href={waLink('Hi Pandit Chai, I have a question.')} target="_blank" rel="noopener noreferrer" style="width:100%"><Icon name="whatsapp" /> WhatsApp us</a>
+          <a class="btn btn--ghost" href={u('/franchise#enquire')} style="width:100%">Send an enquiry</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @media (max-width: 1080px) { #faq-app .split { grid-template-columns: 1fr !important; } #faq-app aside { position: static !important; } }
+</style>
+
+<script>
+  function init() {
+    const app = document.querySelector('#faq-app');
+    if (!app) return;
+    const q = app.querySelector<HTMLInputElement>('#faq-q')!;
+    const items = [...app.querySelectorAll<HTMLDetailsElement>('details')];
+    const empty = app.querySelector<HTMLElement>('#faq-empty')!;
+    q.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      let n = 0;
+      items.forEach((d) => { const ok = !t || (d.dataset.text ?? '').includes(t); d.classList.toggle('is-hidden', !ok); if (ok) n++; });
+      empty.hidden = n > 0;
+    });
+    // one open at a time
+    items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => { if (o !== d) o.open = false; }); }));
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

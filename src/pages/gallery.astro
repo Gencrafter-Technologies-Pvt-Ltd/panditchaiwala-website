@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../lib/url';
+import gallery from '../data/gallery.json';
+
+const cats = [
+  { id: 'all', label: 'All' },
+  { id: 'launch', label: 'Outlets & launches' },
+  { id: 'team', label: 'Our teams' },
+  { id: 'design', label: 'Cafe design' },
+];
+---
+<Base title="Gallery" description="Photos from Pandit Chai outlets, launches, teams and café designs across India.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Gallery</span>
+      <h1 class="h-display" data-reveal>Life at <em class="accent">Pandit Chai.</em></h1>
+      <p class="lead" data-reveal>Grand openings, happy teams and the cafés that bring our chai to your street.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0" id="gallery-app">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter photos" style="margin-bottom:1.6rem">
+        {cats.map((c, i) => <button class="tab" type="button" data-f={c.id} aria-pressed={i === 0} aria-selected={i === 0}>{c.label}</button>)}
+      </div>
+      <div class="masonry">
+        {gallery.items.map((g) => (
+          <button class="shot" type="button" data-cat={g.cat} data-src={img(`gallery/${g.id}.webp`)} data-alt={g.alt} aria-label={`View photo: ${g.alt}`}>
+            <img src={img(`gallery/${g.id}.webp`)} alt={g.alt} width={g.w} height={g.h} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="lb-x" type="button" aria-label="Close"><Icon name="close" /></button>
+      <button class="lb-p" type="button" aria-label="Previous photo"><Icon name="left" /></button>
+      <img alt="" />
+      <button class="lb-n" type="button" aria-label="Next photo"><Icon name="right" /></button>
+      <p class="lb-cap"></p>
+    </div>
+  </section>
+
+  <CtaBand title="Want your outlet in this gallery?" />
+</Base>
+
+<script>
+  import { animate } from 'motion';
+  function init() {
+    const app = document.querySelector<HTMLElement>('#gallery-app');
+    if (!app) return;
+    const shots = [...app.querySelectorAll<HTMLButtonElement>('.shot')];
+    const lb = app.querySelector<HTMLElement>('#lightbox')!;
+    const lbImg = lb.querySelector('img')!;
+    const cap = lb.querySelector('.lb-cap')!;
+    let i = 0, opener: HTMLElement | null = null;
+    const visible = () => shots.filter((s) => !s.classList.contains('is-hidden'));
+
+    app.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f!;
+      app.querySelectorAll('[data-f]').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.setAttribute('aria-selected', String(x === b)); });
+      shots.forEach((s) => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.cat !== f));
+      animate(visible(), { opacity: [0, 1], scale: [0.95, 1] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+    }));
+
+    function show(n: number) {
+      const v = visible(); i = (n + v.length) % v.length;
+      lbImg.src = v[i].dataset.src!; lbImg.alt = v[i].dataset.alt!; cap.textContent = v[i].dataset.alt!;
+      animate(lbImg, { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.35 });
+    }
+    function open(s: HTMLElement) { opener = s; lb.classList.add('is-open'); document.documentElement.style.overflow = 'hidden'; show(visible().indexOf(s as HTMLButtonElement)); (lb.querySelector('.lb-x') as HTMLElement).focus(); }
+    function close() { lb.classList.remove('is-open'); document.documentElement.style.overflow = ''; opener?.focus(); }
+    shots.forEach((s) => s.addEventListener('click', () => open(s)));
+    lb.querySelector('.lb-x')!.addEventListener('click', close);
+    lb.querySelector('.lb-p')!.addEventListener('click', () => show(i - 1));
+    lb.querySelector('.lb-n')!.addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    const onKey = (e: KeyboardEvent) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('astro:before-swap', () => { document.removeEventListener('keydown', onKey); document.documentElement.style.overflow = ''; }, { once: true });
+    let x0 = 0;
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

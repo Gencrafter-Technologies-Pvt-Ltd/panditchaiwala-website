@@ -1,0 +1,11 @@
+{
+  "_note": "Carried over from the current Pandit Chai site. Replace with real, permissioned reviews when available.",
+  "items": [
+    { "name": "Rahul Sharma", "place": "Mumbai", "text": "Best chai in town! The kulhad adds such an authentic touch. Pandit Chai has become my daily stop." },
+    { "name": "Priya Patel", "place": "Ahmedabad", "text": "Love the hygienic setup and friendly staff. Their Kesar Masala Chai is absolutely divine." },
+    { "name": "Vikram Singh", "place": "Indore", "text": "As a franchise owner, the support from the Pandit Chai team has been incredible. Great business model!" },
+    { "name": "Anita Desai", "place": "Pune", "text": "Finally, street chai that feels premium. The eco-friendly kulhads make me feel good about every sip." },
+    { "name": "Suresh Kumar", "place": "Bangalore", "text": "Pocket-friendly menu with amazing taste. Maggi with ginger chai is my favourite combo here." },
+    { "name": "Meera Joshi", "place": "Palghar", "text": "Pandit Chai transformed our neighbourhood tea experience. Clean, branded, and truly delicious." }
+  ]
+}

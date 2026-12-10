@@ -1,0 +1,25 @@
+{
+  "_note": "w/h are the pixel size of public/img/gallery/<id>.webp (used to avoid layout shift). cat: launch | team | design.",
+  "items": [
+    { "id": "g3", "w": 819, "h": 1024, "cat": "launch", "alt": "A Pandit Chai outlet opening under an orange, black and white balloon arch" },
+    { "id": "g6", "w": 899, "h": 899, "cat": "launch", "alt": "Customers at the counter of a Pandit Chai outlet on opening day" },
+    { "id": "g11", "w": 1024, "h": 1024, "cat": "design", "alt": "Storefront design of a Pandit Chai cafe with brick pillars and a lit signboard" },
+    { "id": "g9", "w": 768, "h": 1024, "cat": "launch", "alt": "Pandit Chai chai cart framed by a balloon arch" },
+    { "id": "g4", "w": 819, "h": 1024, "cat": "team", "alt": "The Pandit Chai team at an event" },
+    { "id": "g12", "w": 1024, "h": 1024, "cat": "design", "alt": "Cafe interior design with green wall panels and counter seating" },
+    { "id": "g7", "w": 768, "h": 1024, "cat": "launch", "alt": "A Pandit Chai outlet with its glowing signboard on launch day" },
+    { "id": "g13", "w": 1024, "h": 768, "cat": "team", "alt": "A franchise team celebrating beside their Pandit Chai cart" },
+    { "id": "g10", "w": 768, "h": 1024, "cat": "launch", "alt": "A Pandit Chai cart with a Devanagari signboard and balloon arch" },
+    { "id": "g5", "w": 1024, "h": 768, "cat": "launch", "alt": "Inside a newly opened Pandit Chai outlet" },
+    { "id": "g16", "w": 1024, "h": 770, "cat": "team", "alt": "Outlet staff in Pandit Chai uniforms" },
+    { "id": "g1", "w": 1024, "h": 576, "cat": "design", "alt": "Interior design concept for a Pandit Chai cafe" },
+    { "id": "g8", "w": 768, "h": 1024, "cat": "launch", "alt": "Guests at a Pandit Chai opening ceremony" },
+    { "id": "g15", "w": 1024, "h": 770, "cat": "team", "alt": "A Pandit Chai chai cart with its team behind the counter" },
+    { "id": "g17", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe interior concept with warm wood and brick" },
+    { "id": "g2", "w": 1024, "h": 576, "cat": "design", "alt": "Counter and wall-display design for a Pandit Chai cafe" },
+    { "id": "g14", "w": 1024, "h": 768, "cat": "team", "alt": "A franchise team posing at their Pandit Chai cart" },
+    { "id": "g18", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe counter design concept" },
+    { "id": "g19", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe interior concept with a service counter" },
+    { "id": "g20", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe display wall and counter concept" }
+  ]
+}

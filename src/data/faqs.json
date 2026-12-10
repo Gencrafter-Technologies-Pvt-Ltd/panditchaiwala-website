@@ -1,0 +1,17 @@
+{
+  "_note": "Answers avoid quoting investment numbers on purpose: add them here once the team has a published figure.",
+  "items": [
+    { "q": "What is the franchise cost?", "a": "It depends on the outlet model (Express, Medium or Premium), the city and the site. Share your location through the franchise form or WhatsApp and our team will send you the current fee and investment details.", "cat": "Investment" },
+    { "q": "How much investment is required?", "a": "Outlet cost varies with the model you choose, the size of the space and the city. On a short call we walk you through an itemised estimate so there are no surprises.", "cat": "Investment" },
+    { "q": "What outlet models are available?", "a": "Three: Express (12+ menu items), Medium Café (22+ items) and Premium Café (35+ items). You can start with the format that fits your budget and space.", "cat": "Models" },
+    { "q": "What is the process of acquiring a franchise?", "a": "Six steps: inquiry, consultation, location approval, agreement, set-up and training, and grand launch. We guide you through every one of them.", "cat": "Process" },
+    { "q": "What do I need to open a franchise?", "a": "A suitable commercial site, the investment for your chosen model, and the commitment to run the outlet to Pandit Chai's hygiene and quality standards. Our team evaluates the site with you.", "cat": "Process" },
+    { "q": "Do you provide training and set-up support?", "a": "Yes. We support branding, fit-out guidance, equipment set-up and hands-on staff training in brewing, hygiene and customer service before you launch.", "cat": "Support" },
+    { "q": "How long does it take to open an outlet?", "a": "It depends mostly on how quickly the site is ready for fit-out. Once your location is approved, your relationship manager gives you a clear timeline.", "cat": "Process" },
+    { "q": "What products and supplies will I receive?", "a": "Consistent-quality tea, spices and ingredients, plus a supply of eco-friendly soil-based kulhads, so every outlet tastes the same.", "cat": "Support" },
+    { "q": "Can I open a franchise in a tier-2 or tier-3 city?", "a": "Yes. Our expansion is aimed at tier-2 and tier-3 cities as well as the metros, and the compact outlet formats are built for exactly that.", "cat": "Models" },
+    { "q": "Are your kulhads really eco-friendly?", "a": "Yes. They are made of soil, biodegradable and return to the earth, so there is no single-use plastic cup in your chai.", "cat": "Brand" },
+    { "q": "Can I order for a party or an event?", "a": "Yes. For party orders call 70077 97662.", "cat": "Customers" },
+    { "q": "How do I find the nearest Pandit Chai?", "a": "Use the Find a Café page: search by pincode or city, or tap 'Use my location' to see the nearest outlets on the map with one-tap directions.", "cat": "Customers" }
+  ]
+}

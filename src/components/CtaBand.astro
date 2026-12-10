@@ -1,0 +1,21 @@
+---
+import { site } from '../config/site';
+import { u, img } from '../lib/url';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string; }
+const { title = 'Bring Pandit Chai to your city.', text = 'Tell us about your location and budget. Our franchise team will call you back with the right outlet model and a clear plan.' } = Astro.props;
+---
+<section class="section--tight" style="padding-bottom:clamp(4rem,8vw,7rem)">
+  <div class="wrap">
+    <div class="cta-band" data-reveal="zoom">
+      <span class="eyebrow" style="color:#fff">Partner with us</span>
+      <h2 class="h-section" style="margin-top:.9rem">{title}</h2>
+      <p>{text}</p>
+      <div class="acts">
+        <a class="btn btn--dark" href={u('/franchise#enquire')} data-magnetic>Start your enquiry <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
+      </div>
+      <div class="cta-cup" aria-hidden="true"><img src={img('menu/pandit-chai-special.webp')} alt="" width="360" height="360" loading="lazy" /></div>
+    </div>
+  </div>
+</section>

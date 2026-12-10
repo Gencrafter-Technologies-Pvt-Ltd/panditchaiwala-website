@@ -1,0 +1,24 @@
+---
+import { img } from '../lib/url';
+import { type Item, priceText } from '../lib/menu';
+interface Props { item: Item; eager?: boolean; }
+const { item, eager = false } = Astro.props;
+---
+<article class="dish" data-name={item.name.toLowerCase()}>
+  {item.badge && <span class="dish__badge">{item.badge}</span>}
+  <div class="dish__img">
+    <img src={img(`menu/${item.image}.webp`)} alt={item.name} width="640" height="640" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <div class="dish__body">
+    <div class="dish__top">
+      <h3 class="dish__name">{item.name}</h3>
+      {!item.sizes && <span class="dish__price">{priceText(item)}</span>}
+    </div>
+    <p class="dish__desc">{item.desc}</p>
+    {item.sizes && (
+      <div class="dish__sizes" aria-label="Sizes and prices">
+        {Object.entries(item.sizes).map(([k, v]) => <span>{k}<b>₹{v}</b></span>)}
+      </div>
+    )}
+  </div>
+</article>

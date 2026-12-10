@@ -1,0 +1,156 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { site, waLink } from '../config/site';
+import { u, img } from '../lib/url';
+import Icon from '../components/Icon.astro';
+
+interface Props { title?: string; description?: string; image?: string; jsonLd?: object | object[]; }
+const { title, description = site.description, image = img('brand/og.jpg'), jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+
+const nav = [
+  { href: '/menu', label: 'Menu' },
+  { href: '/franchise', label: 'Franchise' },
+  { href: '/find-a-cafe', label: 'Find a Café' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/about', label: 'Our Story' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
+];
+const base = u('/').replace(/\/$/, '');
+const isActive = (href: string) => path === `${base}${href}` || path === href;
+const socials = [
+  { key: 'instagram', url: site.social.instagram, label: 'Instagram' },
+  { key: 'facebook', url: site.social.facebook, label: 'Facebook' },
+  { key: 'linkedin', url: site.social.linkedin, label: 'LinkedIn' },
+  { key: 'youtube', url: site.social.youtube, label: 'YouTube' },
+].filter((s) => s.url);
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  slogan: site.tagline,
+  url: site.url,
+  logo: new URL(img('brand/logo-dark.png'), Astro.site ?? site.url).href,
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  address: { '@type': 'PostalAddress', streetAddress: site.contact.address, addressLocality: site.contact.city, addressRegion: site.contact.state, postalCode: site.contact.pincode, addressCountry: 'IN' },
+  sameAs: socials.map((s) => s.url),
+};
+const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#121011" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="header">
+      <div class="wrap header-inner">
+        <a class="brand" href={u('/')} aria-label={`${site.name} - home`}>
+          <img src={img('brand/logo-light.png')} width="140" height="40" alt={`${site.name} - ${site.tagline}`} />
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a href={u(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--sm" href={u('/franchise#enquire')} data-magnetic>Get a Franchise <Icon name="arrow" class="arrow" /></a>
+          <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <a class="d-link" href={u('/')}>Home <small>01</small></a>
+      {nav.map((n, i) => <a class="d-link" href={u(n.href)}>{n.label} <small>{String(i + 2).padStart(2, '0')}</small></a>)}
+      <div class="d-foot">
+        <a class="btn" href={u('/franchise#enquire')}>Get a Franchise <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phoneDisplay}</a>
+      </div>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={u('/')}><img src={img('brand/logo-light.png')} width="190" height="54" alt={site.name} loading="lazy" /></a>
+            <p>Hygienic, all-natural kulhad chai and a pocket-friendly cafe menu, served across India.</p>
+            <div class="socials">
+              {socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}><Icon name={s.key} /></a>)}
+            </div>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href={u('/menu')}>Menu</a></li>
+              <li><a href={u('/find-a-cafe')}>Find a Café</a></li>
+              <li><a href={u('/gallery')}>Gallery</a></li>
+              <li><a href={u('/about')}>Our Story</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Partner with us</h4>
+            <ul>
+              <li><a href={u('/franchise')}>Franchise opportunity</a></li>
+              <li><a href={u('/franchise#process')}>How it works</a></li>
+              <li><a href={u('/franchise#enquire')}>Enquire now</a></li>
+              <li><a href={u('/faq')}>FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <ul>
+              <li><a href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a></li>
+              <li><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+              <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+              <li style="color:var(--muted-2);font-size:.88rem;max-width:30ch">{site.contact.company}, {site.contact.address}</li>
+              <li style="color:var(--muted-2);font-size:.88rem">Party orders: <a href={`tel:${site.contact.partyPhone}`}>{site.contact.partyPhoneDisplay}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">Pandit Chai</div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+          <span>{site.tagline}</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="mbar" aria-label="Quick actions">
+      <a href={`tel:${site.contact.phone}`}><Icon name="phone" />Call</a>
+      <a class="wa" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp</a>
+      <a href={u('/find-a-cafe')}><Icon name="pin" />Find a café</a>
+      <a class="hot" href={u('/franchise#enquire')}><Icon name="store" />Franchise</a>
+    </nav>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

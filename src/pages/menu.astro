@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Dish from '../components/Dish.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { categories, allItems } from '../lib/menu';
+import { site } from '../config/site';
+
+const total = allItems.length;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Menu', name: `${site.name} menu`,
+  hasMenuSection: categories.map((c) => ({
+    '@type': 'MenuSection', name: c.name,
+    hasMenuItem: c.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc, offers: { '@type': 'Offer', price: String(i.sizes ? Math.min(...Object.values(i.sizes)) : i.price), priceCurrency: 'INR' } })),
+  })),
+};
+---
+<Base title="Menu" description={`The full Pandit Chai menu: kulhad chai, coffee, shakes, Maggi, sandwiches, momos and combos, from ₹20. ${total} items.`} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Our menu</span>
+      <h1 class="h-display" data-reveal>Every cup. <em class="accent">Every bite.</em></h1>
+      <p class="lead" data-reveal>{total} items, from a ₹20 jaggery chai to momos and milkshakes. Hot, cold and everything that goes with chai.</p>
+    </div>
+  </section>
+
+  <div class="menu-tabs" id="menu-tabs">
+    <div class="wrap menu-tabs__in" role="tablist" aria-label="Menu categories">
+      <button class="tab" role="tab" aria-selected="true" data-tab="all">All</button>
+      {categories.map((c) => <button class="tab" role="tab" aria-selected="false" data-tab={c.id}>{c.name}</button>)}
+      <label class="menu-search">
+        <span class="sr-only">Search the menu</span>
+        <Icon name="search" />
+        <input type="search" id="menu-q" placeholder="Search the menu" autocomplete="off" />
+      </label>
+    </div>
+  </div>
+
+  <section class="section section--tight" id="menu-app">
+    <div class="wrap">
+      {categories.map((c) => (
+        <div class="cat" data-cat={c.id} id={c.id}>
+          <div class="cat-head">
+            <h2>{c.name}</h2>
+            <p>{c.blurb}</p>
+          </div>
+          <div class="dish-grid">
+            {c.items.map((it) => <Dish item={it} />)}
+          </div>
+        </div>
+      ))}
+      <p class="empty" id="menu-empty" hidden>Nothing matches that. Try "chai", "maggi" or "momos".</p>
+
+      <div class="menu-note" data-reveal>
+        <div>
+          <b>Planning a party or an office order?</b>
+          <p class="muted" style="font-size:.92rem">Call us for bulk and party orders. Prices shown are from our standard menu board and may vary slightly by outlet.</p>
+        </div>
+        <a class="btn" href={`tel:${site.contact.partyPhone}`}><Icon name="phone" /> {site.contact.partyPhoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Love the menu? Serve it in your city." />
+</Base>
+
+<script>
+  import { animate, stagger } from 'motion';
+
+  function init() {
+    const app = document.querySelector<HTMLElement>('#menu-app');
+    if (!app) return;
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
+    const cats = [...app.querySelectorAll<HTMLElement>('.cat')];
+    const q = document.querySelector<HTMLInputElement>('#menu-q');
+    const empty = app.querySelector<HTMLElement>('#menu-empty')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = 'all';
+
+    function render(animateIn = true) {
+      const term = (q?.value ?? '').trim().toLowerCase();
+      let visibleCards = 0;
+      cats.forEach((cat) => {
+        const inTab = active === 'all' || cat.dataset.cat === active;
+        let shown = 0;
+        cat.querySelectorAll<HTMLElement>('.dish').forEach((d) => {
+          const ok = !term || (d.dataset.name ?? '').includes(term);
+          d.hidden = !ok;
+          if (ok) shown++;
+        });
+        cat.hidden = !inTab || shown === 0;
+        if (!cat.hidden) visibleCards += shown;
+      });
+      empty.hidden = visibleCards > 0;
+      if (animateIn && !reduce) {
+        const cards = app!.querySelectorAll('.cat:not([hidden]) .dish:not([hidden])');
+        animate(cards, { opacity: [0, 1], y: [26, 0], scale: [0.97, 1] }, { delay: stagger(0.035, { startDelay: 0.02 }), duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+      }
+    }
+    function select(id: string, scroll = false) {
+      active = id;
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+      render();
+      if (scroll) window.scrollTo({ top: app!.getBoundingClientRect().top + scrollY - 150, behavior: 'smooth' });
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => { if (q) q.value = ''; select(t.dataset.tab!, true); history.replaceState(null, '', t.dataset.tab === 'all' ? location.pathname : `#${t.dataset.tab}`); }));
+    q?.addEventListener('input', () => { if (active !== 'all' && q.value) select('all'); else render(false); });
+
+    const hash = location.hash.slice(1);
+    if (hash && cats.some((c) => c.dataset.cat === hash)) select(hash); else render(false);
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

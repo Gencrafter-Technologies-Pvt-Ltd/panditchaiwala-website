@@ -1,0 +1,183 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { kind?: 'franchise' | 'contact'; }
+const { kind = 'franchise' } = Astro.props;
+const states = ['Andhra Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu & Kashmir','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Odisha','Punjab','Rajasthan','Tamil Nadu','Telangana','Uttar Pradesh','Uttarakhand','West Bengal','Other'];
+---
+<div class="form-card" data-enquiry data-kind={kind} data-endpoint={site.formEndpoint} data-key={site.formAccessKey} data-wa={site.contact.whatsapp} data-email={kind === 'franchise' ? site.contact.franchiseEmail : site.contact.email}>
+  <form novalidate class="enq-form" aria-label={kind === 'franchise' ? 'Franchise enquiry form' : 'Contact form'}>
+    <div class="form-grid">
+      <div class="field">
+        <label for={`${kind}-name`}>Full name <i>*</i></label>
+        <input class="input" id={`${kind}-name`} name="name" autocomplete="name" required placeholder="Your name" />
+        <span class="err" data-err="name"></span>
+      </div>
+      <div class="field">
+        <label for={`${kind}-phone`}>Mobile number <i>*</i></label>
+        <input class="input" id={`${kind}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" />
+        <span class="err" data-err="phone"></span>
+      </div>
+      <div class="field">
+        <label for={`${kind}-email`}>Email {kind === 'contact' && <i>*</i>}</label>
+        <input class="input" id={`${kind}-email`} name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+        <span class="err" data-err="email"></span>
+      </div>
+      {kind === 'franchise' ? (
+        <>
+          <div class="field">
+            <label for="f-city">City <i>*</i></label>
+            <input class="input" id="f-city" name="city" autocomplete="address-level2" required placeholder="e.g. Pune" />
+            <span class="err" data-err="city"></span>
+          </div>
+          <div class="field">
+            <label for="f-state">State</label>
+            <select class="input" id="f-state" name="state" autocomplete="address-level1">
+              <option value="">Select a state</option>
+              {states.map((s) => <option>{s}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Investment you have in mind</label>
+            <select class="input" id="f-budget" name="budget">
+              <option value="">Not decided yet</option>
+              <option>Under ₹3 lakh</option><option>₹3 – 5 lakh</option><option>₹5 – 10 lakh</option><option>₹10 lakh and above</option>
+            </select>
+          </div>
+          <fieldset class="field full" style="border:0;padding:0;margin:0">
+            <legend>Outlet model you prefer</legend>
+            <div class="seg">
+              {['Express', 'Medium café', 'Premium café', 'Not sure'].map((m, i) => (
+                <label><input type="radio" name="model" value={m} checked={i === 3} /><span>{m}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="field full" style="border:0;padding:0;margin:0">
+            <legend>Do you have a shop or site?</legend>
+            <div class="seg">
+              {['Yes, ready', 'Finalising one', 'Looking for one'].map((m, i) => (
+                <label><input type="radio" name="site" value={m} checked={i === 2} /><span>{m}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        </>
+      ) : (
+        <div class="field">
+          <label for="c-subject">Subject</label>
+          <select class="input" id="c-subject" name="subject">
+            <option>General question</option><option>Franchise</option><option>Party / bulk order</option><option>Feedback</option><option>Partnership</option>
+          </select>
+        </div>
+      )}
+      <div class="field full">
+        <label for={`${kind}-msg`}>Message {kind === 'contact' && <i>*</i>}</label>
+        <textarea class="input" id={`${kind}-msg`} name="message" placeholder={kind === 'franchise' ? 'Anything else we should know? (optional)' : 'How can we help?'}></textarea>
+        <span class="err" data-err="message"></span>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="field full">
+        <label class="consent"><input type="checkbox" name="consent" required /> <span>I agree that Pandit Chai may contact me about my enquiry by call, WhatsApp or email.</span></label>
+        <span class="err" data-err="consent"></span>
+      </div>
+      <div class="field full">
+        <button class="btn" type="submit" data-magnetic>
+          <span class="lbl">{kind === 'franchise' ? 'Send my enquiry' : 'Send message'}</span>
+          <Icon name="arrow" class="arrow" />
+        </button>
+        <p class="err" data-err="form" role="alert" style="margin-top:.6rem"></p>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-done" role="status" aria-live="polite">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h3 class="h-section" style="font-size:2rem">Thank you, <span data-done-name>friend</span>.</h3>
+    <p class="muted" data-done-text style="max-width:46ch;margin:.8rem auto 0"></p>
+    <div class="actions" data-done-actions></div>
+  </div>
+</div>
+
+<script>
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-enquiry]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = '1';
+      const form = root.querySelector<HTMLFormElement>('form')!;
+      const done = root.querySelector<HTMLElement>('.form-done')!;
+      const kind = root.dataset.kind!;
+      const endpoint = root.dataset.endpoint || '';
+      const setErr = (k: string, msg = '') => {
+        const el = root.querySelector(`[data-err="${k}"]`); if (el) el.textContent = msg;
+        const inp = form.elements.namedItem(k) as HTMLElement | null;
+        if (inp && 'setAttribute' in inp) (inp as HTMLElement).setAttribute('aria-invalid', msg ? 'true' : 'false');
+      };
+      const val = (n: string) => String((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+      const radio = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '');
+
+      function validate() {
+        let ok = true;
+        const phone = val('phone').replace(/[\s\-()]/g, '').replace(/^(\+91|91|0)(?=\d{10}$)/, '');
+        if (val('name').length < 2) { setErr('name', 'Please tell us your name.'); ok = false; } else setErr('name');
+        if (!/^[6-9]\d{9}$/.test(phone)) { setErr('phone', 'Enter a valid 10-digit Indian mobile number.'); ok = false; } else setErr('phone');
+        const email = val('email');
+        if ((kind === 'contact' || email) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr('email', 'Enter a valid email address.'); ok = false; } else setErr('email');
+        if (kind === 'franchise') { if (val('city').length < 2) { setErr('city', 'Which city do you have in mind?'); ok = false; } else setErr('city'); }
+        if (kind === 'contact' && val('message').length < 5) { setErr('message', 'Please write a short message.'); ok = false; } else setErr('message');
+        if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) { setErr('consent', 'Please tick to let us contact you.'); ok = false; } else setErr('consent');
+        return { ok, phone };
+      }
+
+      function summary(phone: string) {
+        const lines = kind === 'franchise'
+          ? ['*Franchise enquiry - Pandit Chai*', `Name: ${val('name')}`, `Mobile: ${phone}`, val('email') && `Email: ${val('email')}`, `City: ${val('city')}${val('state') ? ', ' + val('state') : ''}`, val('budget') && `Budget: ${val('budget')}`, `Model: ${radio('model')}`, `Site: ${radio('site')}`, val('message') && `Note: ${val('message')}`]
+          : ['*Message for Pandit Chai*', `Name: ${val('name')}`, `Mobile: ${phone}`, `Email: ${val('email')}`, `Subject: ${val('subject')}`, `Message: ${val('message')}`];
+        return lines.filter(Boolean).join('\n');
+      }
+
+      function showDone(text: string, phone: string, delivered: boolean) {
+        const body = summary(phone);
+        (root.querySelector('[data-done-name]') as HTMLElement).textContent = val('name').split(' ')[0];
+        (root.querySelector('[data-done-text]') as HTMLElement).textContent = text;
+        const acts = root.querySelector('[data-done-actions]') as HTMLElement;
+        const wa = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(body)}`;
+        const mail = `mailto:${root.dataset.email}?subject=${encodeURIComponent(kind === 'franchise' ? 'Franchise enquiry' : 'Website message')}&body=${encodeURIComponent(body)}`;
+        acts.innerHTML = delivered
+          ? `<a class="btn btn--green" target="_blank" rel="noopener" href="${wa}">Also message us on WhatsApp</a>`
+          : `<a class="btn btn--green" target="_blank" rel="noopener" href="${wa}">Send on WhatsApp</a><a class="btn btn--ghost" href="${mail}">Send by email</a><button class="btn btn--ghost" type="button" data-copy>Copy my details</button>`;
+        acts.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+          try { await navigator.clipboard.writeText(body); (e.target as HTMLElement).textContent = 'Copied'; } catch { /* clipboard blocked */ }
+        });
+        form.hidden = true;
+        done.classList.add('is-shown');
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const { ok, phone } = validate();
+        if (!ok) { (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(); return; }
+        if (val('website')) return; // honeypot
+        setErr('form');
+        if (!endpoint) {
+          showDone('Your details are ready. Tap a button below to send them to the Pandit Chai team, who will get back to you shortly.', phone, false);
+          return;
+        }
+        const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+        const label = btn.querySelector('.lbl')!;
+        btn.disabled = true; label.textContent = 'Sending…';
+        try {
+          const payload: Record<string, string> = { type: kind, name: val('name'), phone, email: val('email'), message: summary(phone), subject: kind === 'franchise' ? 'New franchise enquiry' : 'New website message', from_name: 'Pandit Chai website' };
+          if (root.dataset.key) payload.access_key = root.dataset.key;
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error(String(res.status));
+          showDone('Your enquiry has reached our team. We usually respond within 24 to 48 hours.', phone, true);
+        } catch {
+          setErr('form', 'We could not send that just now. Please try again, or message us on WhatsApp.');
+          showDone('We could not send it online, but you can reach the team right now using the buttons below.', phone, false);
+        } finally { btn.disabled = false; label.textContent = kind === 'franchise' ? 'Send my enquiry' : 'Send message'; }
+      });
+      form.addEventListener('input', (e) => { const n = (e.target as HTMLInputElement).name; if (n) setErr(n); });
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Stats from '../components/Stats.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { u, img } from '../lib/url';
+import { site, waLink } from '../config/site';
+import content from '../data/content.json';
+import faqs from '../data/faqs.json';
+
+const top = faqs.items.filter((f) => ['Investment', 'Models', 'Process', 'Support'].includes(f.cat)).slice(0, 5);
+const icons = ['store', 'spark', 'cup', 'leaf', 'star', 'phone'];
+---
+<Base title="Franchise Opportunity" description="Open a Pandit Chai outlet. Express, Medium and Premium models with branding, training, supply chain and marketing support. Send your enquiry in two minutes.">
+  <section class="page-hero">
+    <div class="wrap split" style="align-items:end">
+      <div>
+        <span class="eyebrow" data-reveal>Franchise opportunity</span>
+        <h1 class="h-display" data-reveal>Open a <em class="accent">Pandit Chai</em> near you.</h1>
+        <p class="lead" data-reveal>Join India's growing kulhad chai brand. From first enquiry to grand launch, we guide you with branding, training, supply chain and marketing.</p>
+        <div class="hero__cta" data-reveal>
+          <a class="btn" href="#enquire" data-magnetic>Send an enquiry <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost" href={waLink('Hi Pandit Chai, I am interested in a franchise.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+      </div>
+      <div class="frame frame--wide mask-reveal" data-reveal="right"><img src={img('gallery/g11.webp')} alt="Pandit Chai cafe storefront design" width="1024" height="1024" fetchpriority="high" style="object-position:50% 8%" /></div>
+    </div>
+  </section>
+
+  <section class="section section--tight"><div class="wrap"><Stats /></div></section>
+
+  <!-- WHY -->
+  <section class="section section--alt" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Why partner with us</span>
+        <h2 class="h-section" data-reveal>A proven chai brand, <em class="accent">built to be shared.</em></h2>
+        <p class="lead" data-reveal>We attract youth and tea lovers who want authentic nukkad chai in a clean, branded space, and we are expanding into tier-2 and tier-3 cities across India.</p>
+      </div>
+      <div class="grid-3">
+        {content.support.map((s, i) => (
+          <div class="card" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+            <div class="pillar" style="padding:0;border:0;background:none"><div class="ic"><Icon name={icons[i]} /></div></div>
+            <h3 class="h-card">{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="section" id="models">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Outlet models</span>
+        <h2 class="h-section" data-reveal>Choose the format <em class="accent">that fits you.</em></h2>
+        <p class="lead" data-reveal>Three ways to run Pandit Chai, each with the same brand, quality and support behind it.</p>
+      </div>
+      <div class="grid-3">
+        {content.models.map((m, i) => (
+          <article class={`model${m.name === 'Medium' ? ' model--hot' : ''}`} data-reveal style={`--d:${i * 100}ms`}>
+            <div class="model__img"><img src={img(`menu/${m.image}.webp`)} alt="" width="118" height="118" loading="lazy" /></div>
+            <span class="tag">{m.tag}</span>
+            <h3 class="h-card" style="font-size:1.8rem">{m.name}</h3>
+            <div class="model__items">{m.items}<small>menu items</small></div>
+            <p class="muted">{m.text}</p>
+            <a class="btn btn--ghost btn--sm" href="#enquire" style="align-self:start">Ask about {m.name}</a>
+          </article>
+        ))}
+      </div>
+      <p class="muted center" style="margin-top:2rem" data-reveal>Investment depends on the model, city and site. <a class="link-arrow" href="#enquire" style="display:inline-flex">Get the current details <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section section--alt" id="process">
+    <div class="wrap split" style="align-items:start">
+      <div class="stack" style="position:sticky;top:calc(var(--header-h) + 2rem)">
+        <span class="eyebrow" data-reveal>Simple process</span>
+        <h2 class="h-section" data-reveal>Your journey to a Pandit Chai outlet, <em class="accent">in six steps.</em></h2>
+        <p class="lead" data-reveal>A dedicated executive stays with you from the first call to the grand launch.</p>
+        <a class="btn" href="#enquire" data-reveal data-magnetic>Begin step one <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <ol class="journey" role="list">
+        {content.journey.map((s, i) => (
+          <li class="step">
+            <span class="step__n">{i + 1}</span>
+            <div><h3>{s.title}</h3><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ENQUIRE -->
+  <section class="section grain" id="enquire">
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Franchise enquiry</span>
+        <h2 class="h-section" data-reveal>Tell us about <em class="accent">your plan.</em></h2>
+        <p class="lead" data-reveal>Two minutes, no commitment. Share a few details and our franchise team will call you back with the right model and next steps.</p>
+        <ul class="checks" role="list" data-reveal>
+          <li>Personal call-back from a franchise executive</li>
+          <li>Help evaluating your site and location</li>
+          <li>Clear guidance on models and investment</li>
+        </ul>
+        <div class="stack" style="margin-top:2rem" data-reveal>
+          <a class="link-arrow" href={`tel:${site.contact.phone}`}><Icon name="phone" /> {site.contact.phoneDisplay}</a><br />
+          <a class="link-arrow" href={`mailto:${site.contact.franchiseEmail}`}><Icon name="mail" /> {site.contact.franchiseEmail}</a><br />
+          <a class="link-arrow" href={waLink('Hi Pandit Chai, I am interested in a franchise.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div data-reveal="right"><EnquiryForm kind="franchise" /></div>
+    </div>
+  </section>
+
+  <!-- FAQ TEASER -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head row-split" style="max-width:none">
+        <div style="max-width:620px"><span class="eyebrow" data-reveal>Good to know</span><h2 class="h-section" data-reveal>Franchise <em class="accent">questions.</em></h2></div>
+        <a class="btn btn--ghost" href={u('/faq')} data-reveal>All FAQs <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="faq" data-reveal>
+        {top.map((f) => (
+          <details><summary>{f.q}<i></i></summary><div class="ans">{f.a}</div></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

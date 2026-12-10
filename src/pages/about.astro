@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Stats from '../components/Stats.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { u, img } from '../lib/url';
+import content from '../data/content.json';
+---
+<Base title="Our Story" description="Pandit Chai is a growing Indian tea brand from Palghar, Maharashtra, serving hygienic, all-natural chai in eco-friendly kulhads. Meet the team and our goals.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Who we are</span>
+      <h1 class="h-display" data-reveal>Chai with <em class="accent">heritage,</em> served with care.</h1>
+      <p class="lead" data-reveal>Pandit Chai began with a simple idea: help the small nukkad build hygienic places to serve India's traditional tea.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:0">
+    <div class="wrap split">
+      <div class="frame frame--tall mask-reveal"><img src={img('gallery/g3.webp')} alt="A Pandit Chai outlet opening under a balloon arch" width="819" height="1024" fetchpriority="high" /></div>
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Our story</span>
+        <h2 class="h-section" data-reveal>From unorganised tea stalls to <em class="accent">spaces communities are proud of.</em></h2>
+        <p class="lead" data-reveal>We wanted a cup of tea that was never unhygienic and never tasteless. So we elevated traditional nukkad chai: hygienic, all-natural teas served in eco-friendly kulhads, in clean branded outlets with warm wood textures and natural elements.</p>
+        <p class="muted" data-reveal>Headquartered in Palghar, Maharashtra, Pandit Chai grows through a franchise model that turns passionate local entrepreneurs into the face of their neighbourhood's favourite chai stop.</p>
+        <ul class="checks" role="list" data-reveal>
+          <li>Hygienic, branded and welcoming spaces</li>
+          <li>All-natural tea leaves and spices</li>
+          <li>Pocket-friendly prices, consistent quality</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight"><div class="wrap"><Stats /></div></section>
+
+  <!-- ECO -->
+  <section class="section section--alt">
+    <div class="wrap split split--rev">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Sustainability</span>
+        <h2 class="h-section" data-reveal>Soil in, soil out. <em class="accent">The kulhad cycle.</em></h2>
+        <p class="lead" data-reveal>Our kulhads are crafted from natural earth, biodegradable and plastic-free. Every cup you enjoy returns to the soil, completing a sustainable cycle that honours both tradition and the environment.</p>
+        <div class="pillars" style="grid-template-columns:1fr 1fr;margin-top:1.6rem">
+          {content.pillars.map((p, i) => (
+            <div class="pillar" data-reveal style={`--d:${i * 70}ms`}>
+              <div class="ic"><Icon name={p.icon} /></div>
+              <h3 class="h-card" style="font-size:1.1rem">{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="frame frame--tall mask-reveal"><img src={img('brand/kulhad-art-2.webp')} alt="Kulhads of chai on a wooden tray with fresh herbs" width="1400" height="933" loading="lazy" style="object-position:35% 50%" /></div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Our goals</span>
+        <h2 class="h-section" data-reveal>Where we are <em class="accent">heading.</em></h2>
+      </div>
+      <div class="grid-3" style="grid-template-columns:repeat(2,1fr)">
+        {content.goals.map((g, i) => (
+          <div class="card" data-reveal style={`--d:${(i % 2) * 90}ms`}>
+            <span class="num">0{i + 1}</span>
+            <p style="color:var(--cream);font-family:var(--font-display);font-size:1.25rem;line-height:1.4;margin-top:.6rem">{g}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Leading the team</span>
+        <h2 class="h-section" data-reveal>The people <em class="accent">behind Pandit Chai.</em></h2>
+      </div>
+      <div class="team">
+        {content.team.map((p, i) => (
+          <article class="person" data-reveal style={`--d:${i * 100}ms`}>
+            {p.photo
+              ? <div class="ph"><img src={img(`team/${p.photo}.webp`)} alt={`${p.name}, ${p.role}`} width="720" height="900" loading="lazy" /></div>
+              : <div class="ph mono" aria-hidden="true">{p.name.split(' ').map((w) => w[0]).join('')}</div>}
+            <div><h3>{p.name}</h3><span class="role">{p.role}</span></div>
+            <blockquote style="color:var(--paper-muted)">“{p.quote}”</blockquote>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Be part of the Pandit Chai story." />
+</Base>

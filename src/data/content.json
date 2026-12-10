@@ -1,0 +1,56 @@
+{
+  "_note": "Copy for repeated sections. Edit the text freely; keep the structure.",
+  "pillars": [
+    { "title": "Hygienic & branded", "text": "Clean, organised spaces that lift the street-tea experience.", "icon": "spark" },
+    { "title": "All-natural", "text": "Quality tea leaves and spices, brewed fresh in every outlet.", "icon": "leaf" },
+    { "title": "Eco-friendly kulhads", "text": "Soil-based cups that return to the earth after the last sip.", "icon": "cup" },
+    { "title": "Pocket-friendly", "text": "A menu priced for every day, not just for special days.", "icon": "coin" }
+  ],
+  "support": [
+    { "title": "Franchise models", "text": "Express, Medium and Premium outlet formats to match your investment level." },
+    { "title": "Brand & setup", "text": "Complete branding, outlet design and equipment set-up support." },
+    { "title": "Training", "text": "Staff training in brewing, hygiene and customer service before launch." },
+    { "title": "Supply chain", "text": "Consistent-quality ingredients and an eco-friendly kulhad supply." },
+    { "title": "Marketing", "text": "Grand-opening campaigns and ongoing promotional material." },
+    { "title": "Ongoing assistance", "text": "A dedicated relationship manager for day-to-day guidance." }
+  ],
+  "models": [
+    { "name": "Express", "items": "12+", "tag": "Smallest footprint", "text": "A focused chai-and-snacks counter. The quickest way to start.", "image": "pandit-chai-special" },
+    { "name": "Medium", "items": "22+", "tag": "Balanced", "text": "A fuller menu with more seating-friendly options.", "image": "chai-and-vada-pav" },
+    { "name": "Premium", "items": "35+", "tag": "Full café", "text": "The complete Pandit Chai menu in a full café format.", "image": "pandit-chai-spl-cold-coffee" }
+  ],
+  "journey": [
+    { "title": "Inquiry", "text": "Reach out by phone, WhatsApp or the franchise form. Tell us your interest and preferred location." },
+    { "title": "Consultation", "text": "Our executive walks you through investment options, outlet models and requirements." },
+    { "title": "Location approval", "text": "We help evaluate your site on footfall, visibility and market potential." },
+    { "title": "Agreement", "text": "Sign the franchise agreement and complete the onboarding documents." },
+    { "title": "Setup & training", "text": "Outlet set-up, branding, equipment installation and staff training." },
+    { "title": "Grand launch", "text": "Open your Pandit Chai outlet with full marketing support." }
+  ],
+  "goals": [
+    "Take Pandit Chai to 500+ outlets across India by 2028, bringing authentic nukkad chai to every neighbourhood.",
+    "Remove single-use plastic from the tea industry by championing soil-based kulhads nationwide.",
+    "Empower local entrepreneurs through the franchise model, creating livelihoods and places for the community to gather.",
+    "Preserve India's chai culture while making it hygienic, sustainable and accessible to all."
+  ],
+  "team": [
+    {
+      "name": "Heera Saini",
+      "role": "CEO & Founder",
+      "photo": "",
+      "quote": "Pandit Chai is not just an idea; it's a tradition brought to life. Chai has always been a way to connect, unwind and share warmth. We offer a unique franchise opportunity for those passionate about bringing the authentic Indian chai experience to their communities."
+    },
+    {
+      "name": "Arun Jain",
+      "role": "Director",
+      "photo": "arun-jain-director",
+      "quote": "Chai is more than a beverage; it's an experience, a tradition and a moment of connection. Our journey began with a simple vision: to bring people together over a perfectly brewed cup of chai, just like it's meant to be."
+    },
+    {
+      "name": "Prachi Saini",
+      "role": "Co-Founder & CFO",
+      "photo": "prachi-saini-cfo",
+      "quote": "What started as a simple idea has grown into a brand that blends tradition with a thriving business model. Every kulhad carries a promise of sustainability, profitability and long-term growth."
+    }
+  ]
+}

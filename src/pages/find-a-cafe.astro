@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import outletData from '../data/outlets.json';
+
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Pandit Chai cafés',
+  itemListElement: outletData.outlets.filter((o) => o.verified).map((o, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'CafeOrCoffeeShop', name: o.name, telephone: o.phone, address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: o.city, addressRegion: o.state, postalCode: o.pincode, addressCountry: 'IN' }, geo: { '@type': 'GeoCoordinates', latitude: o.lat, longitude: o.lng } },
+  })),
+};
+---
+<Base title="Find a Café" description="Find the nearest Pandit Chai café. Search by pincode or city, or use your location, then see it on the map and get directions in Google Maps." jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Café locator</span>
+      <h1 class="h-display" data-reveal>Chai, <em class="accent">near you.</em></h1>
+      <p class="lead" data-reveal>Search by pincode or city, or tap “Use my location”. Every café opens on the map with one-tap directions.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="locator" id="locator" data-csv={site.outletsSheetCsvUrl} data-wa={site.contact.whatsapp}>
+        <aside class="loc-panel" aria-label="Find a café">
+          <form class="loc-search" id="loc-form" role="search">
+            <label class="sr-only" for="loc-q">Pincode, city or area</label>
+            <input class="input" id="loc-q" name="q" type="search" placeholder="Pincode, city or area" autocomplete="off" inputmode="search" />
+            <button class="btn" type="submit" aria-label="Search"><Icon name="search" /></button>
+          </form>
+          <button class="btn btn--ghost" type="button" id="loc-near"><Icon name="locate" /> Use my location</button>
+          <div class="chips" id="loc-chips" aria-label="Filter by state"></div>
+          <p class="loc-status" id="loc-status" role="status" aria-live="polite"></p>
+          <div class="loc-list" id="loc-list"></div>
+        </aside>
+
+        <div class="map-shell" id="map-shell">
+          <div class="map-toggle" role="group" aria-label="Map type">
+            <button type="button" data-mode="map" aria-pressed="true">Pandit Chai map</button>
+            <button type="button" data-mode="google" aria-pressed="false">Google Maps</button>
+          </div>
+          <div id="map" role="application" aria-label="Map of Pandit Chai cafés"></div>
+          <iframe class="gframe" title="Google Maps view of the selected café" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="detail" id="detail" aria-live="polite"></div>
+        </div>
+      </div>
+      <script type="application/json" id="outlets-json" set:html={JSON.stringify(outletData.outlets)} />
+    </div>
+  </section>
+
+  <section class="section section--alt section--tight">
+    <div class="wrap row-split">
+      <div style="max-width:620px">
+        <h2 class="h-section" style="font-size:clamp(1.7rem,3.6vw,2.6rem)">Don't see a café in your area <em class="accent">yet?</em></h2>
+        <p class="lead" style="margin-top:.8rem">We are opening new outlets across India. Bring Pandit Chai to your neighbourhood as a franchise partner.</p>
+      </div>
+      <a class="btn" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/franchise#enquire`}>Become a franchise partner <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/locator';
+</script>

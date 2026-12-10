@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Dish from '../components/Dish.astro';
+import Stats from '../components/Stats.astro';
+import Reviews from '../components/Reviews.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { u, img } from '../lib/url';
+import { byName, priceText } from '../lib/menu';
+import content from '../data/content.json';
+import gallery from '../data/gallery.json';
+
+const rail = ['Pandit Chai Special', 'Jaggery Chai', 'Ginger Chai', 'Bun Maska', 'Vada Pav', 'Chai + Samosa Combo', 'Pandit Chai Spl Cold Coffee', 'Steamed Paneer Momos (8 pcs)', 'Peri Peri Fries', 'Mango Milkshake'].map(byName);
+const floats = [byName('Ginger Chai'), byName('Bun Maska'), byName('Pandit Chai Spl Cold Coffee')];
+const words = ['Kulhad Chai', 'Bun Maska', 'Vada Pav', 'Masala Maggi', 'Steamed Momos', 'Cold Coffee', 'Jaggery Chai', 'Samosa', 'Milkshakes', 'Ginger Chai'];
+const shots = ['g11', 'g9', 'g3', 'g12', 'g15', 'g6'].map((id) => gallery.items.find((g) => g.id === id)!);
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow" data-intro>India's growing &amp; most loved chai brand</span>
+        <h1 class="h-display">
+          <span><i>Taste of</i></span>
+          <span><i><em class="accent">relaxation,</em></i></span>
+          <span><i>one kulhad</i></span>
+          <span><i>at a time.</i></span>
+        </h1>
+        <p class="lead" data-intro>Hygienic, all-natural chai in eco-friendly kulhads, with a pocket-friendly café menu to match. Find us near you, or bring Pandit Chai to your city.</p>
+        <div class="hero__cta" data-intro>
+          <a class="btn" href={u('/find-a-cafe')} data-magnetic><Icon name="pin" /> Find a café near me</a>
+          <a class="btn btn--ghost" href={u('/franchise#enquire')} data-magnetic>Own a franchise <Icon name="arrow" class="arrow" /></a>
+        </div>
+        <ul class="hero__proof" data-intro role="list">
+          <li>Eco-friendly kulhads</li><li>All-natural tea &amp; spices</li><li>Hygienic, branded outlets</li>
+        </ul>
+      </div>
+      <div class="hero__art" aria-hidden="false">
+        <span class="orbit orbit--2"></span><span class="orbit"></span>
+        <div class="disc"><img src={img('menu/pandit-chai-special.webp')} alt="Pandit Chai Special served in a terracotta kulhad" width="640" height="640" fetchpriority="high" /></div>
+        <svg class="steam" viewBox="0 0 120 80" aria-hidden="true"><path d="M30 78c-12-14 12-22 0-38S42 10 38 2"/><path d="M60 78c-12-14 12-22 0-38S72 10 68 2"/><path d="M90 78c-12-14 12-22 0-38S102 10 98 2"/></svg>
+        {floats.map((f, i) => (
+          <div class={`float-card fc-${i + 1}`}>
+            <img src={img(`menu/${f.image}.webp`)} alt="" width="46" height="46" loading="eager" />
+            <div><b>{f.name}</b><span>{priceText(f)}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <div class="marquee__group">{words.map((w) => (<><span>{w}</span><i></i></>))}</div>
+      ))}
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="section grain" id="story">
+    <div class="wrap split">
+      <div class="frame-stack" data-reveal="left">
+        <div class="frame frame--tall mask-reveal"><img src={img('gallery/g11.webp')} alt="A Pandit Chai cafe storefront with brick pillars and a lit signboard" width="1024" height="1024" loading="lazy" /></div>
+        <div class="frame frame--sq"><img src={img('gallery/g9.webp')} alt="A Pandit Chai chai cart framed by a balloon arch" width="768" height="1024" loading="lazy" /></div>
+        <div class="badge-spin" aria-hidden="true">Chai<br />with<br />care</div>
+      </div>
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Our story</span>
+        <h2 class="h-section" data-reveal>Elevating the <em class="accent">nukkad chai</em>, without losing its soul.</h2>
+        <p class="lead" data-reveal>Pandit Chai is a growing Indian tea brand from Palghar, Maharashtra. We turn the traditional roadside tea stall into a clean, branded space, serving hygienic, all-natural tea in eco-friendly kulhads.</p>
+        <ul class="checks" role="list" data-reveal>
+          <li>Soil-based kulhads that return to the earth</li>
+          <li>Premium tea leaves and spices, brewed fresh</li>
+          <li>Warm wood textures and natural elements in every outlet</li>
+        </ul>
+        <p data-reveal><a class="link-arrow" href={u('/about')}>Read our story <Icon name="arrow" /></a></p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:clamp(3rem,7vw,5.5rem)"><Stats /></div>
+  </section>
+
+  <!-- SIGNATURE MENU -->
+  <section class="section section--alt" id="menu-teaser">
+    <div class="wrap">
+      <div class="section-head row-split" style="max-width:none">
+        <div style="max-width:640px">
+          <span class="eyebrow" data-reveal>From our menu</span>
+          <h2 class="h-section" data-reveal>Brewed fresh. <em class="accent">Priced for every day.</em></h2>
+        </div>
+        <a class="btn btn--ghost" href={u('/menu')} data-reveal>See the full menu <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="rail" data-reveal>
+        {rail.map((it, i) => <Dish item={it} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ECO -->
+  <section class="section">
+    <div class="wrap split split--rev">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>How we make this happen</span>
+        <h2 class="h-section" data-reveal>Every cup <em class="accent">returns to the soil.</em></h2>
+        <p class="lead" data-reveal>Our kulhads are crafted from natural earth: biodegradable, plastic-free and quietly beautiful. We source all-natural tea leaves and spices and brew them in hygienic branded spaces, so the nukkad you love finally feels like a place you can be proud of.</p>
+        <div class="pillars" style="grid-template-columns:1fr 1fr;margin-top:2rem">
+          {content.pillars.slice(0, 4).map((p, i) => (
+            <div class="pillar" data-reveal style={`--d:${i * 80}ms`}>
+              <div class="ic"><Icon name={p.icon} /></div>
+              <h3 class="h-card">{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="frame frame--tall mask-reveal" data-reveal="right"><img src={img('brand/kulhad-art-3.webp')} alt="Terracotta kulhad of chai surrounded by ginger, cardamom and cinnamon" width="1400" height="933" loading="lazy" style="object-position:55% 50%" /></div>
+    </div>
+  </section>
+
+  <!-- FRANCHISE -->
+  <section class="section section--alt" id="franchise-teaser">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>Franchise opportunity</span>
+        <h2 class="h-section" data-reveal>An outlet model for <em class="accent">every budget.</em></h2>
+        <p class="lead" data-reveal>From a compact Express counter to a full Premium café, with branding, training, supply chain and marketing support from day one.</p>
+      </div>
+      <div class="grid-3">
+        {content.models.map((m, i) => (
+          <article class={`model${m.name === 'Medium' ? ' model--hot' : ''}`} data-reveal style={`--d:${i * 100}ms`}>
+            <div class="model__img"><img src={img(`menu/${m.image}.webp`)} alt="" width="118" height="118" loading="lazy" /></div>
+            <span class="tag">{m.tag}</span>
+            <h3 class="h-card" style="font-size:1.8rem">{m.name}</h3>
+            <div class="model__items">{m.items}<small>menu items</small></div>
+            <p class="muted">{m.text}</p>
+            <a class="link-arrow" href={u('/franchise#models')}>Learn more <Icon name="arrow" /></a>
+          </article>
+        ))}
+      </div>
+      <div style="text-align:center;margin-top:2.6rem" data-reveal>
+        <a class="btn" href={u('/franchise#enquire')} data-magnetic>Enquire about a franchise <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATOR TEASER -->
+  <section class="section">
+    <div class="wrap teaser">
+      <div class="stack">
+        <span class="eyebrow" data-reveal>Café locator</span>
+        <h2 class="h-section" data-reveal>Your nearest chai is <em class="accent">one tap away.</em></h2>
+        <p class="lead" data-reveal>Search by pincode or city, or let your phone find the closest Pandit Chai. See it on the map and get directions in Google Maps instantly.</p>
+        <form class="loc-search" action={u('/find-a-cafe')} method="get" data-reveal style="max-width:480px;margin-top:1.6rem">
+          <label class="sr-only" for="hq">Pincode or city</label>
+          <input class="input" id="hq" name="q" inputmode="search" placeholder="Pincode or city, e.g. 401404" autocomplete="postal-code" />
+          <button class="btn" type="submit"><Icon name="search" /> Search</button>
+        </form>
+        <p data-reveal><a class="link-arrow" href={`${u('/find-a-cafe')}?near=1`}><Icon name="locate" /> Use my current location</a></p>
+      </div>
+      <div class="teaser-map" data-reveal="zoom">
+        <svg class="india" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(255,246,234,.14)"/></pattern>
+            <radialGradient id="glow"><stop offset="0" stop-color="#f26a36" stop-opacity=".5"/><stop offset="1" stop-color="#f26a36" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="500" height="400" fill="url(#dots)"/>
+          <path d="M-10 300c80-60 140 20 220-30s130-110 300-80M-10 140c90 40 150-40 230 0s140 70 290 20" stroke="rgba(255,246,234,.1)" stroke-width="2" fill="none"/>
+          <g>
+            {[[130, 120], [250, 210], [360, 140], [190, 290], [400, 290]].map(([x, y], i) => (
+              <g transform={`translate(${x} ${y})`}>
+                <circle r="38" fill="url(#glow)"><animate attributeName="r" values="22;44;22" dur={`${3 + i * 0.5}s`} repeatCount="indefinite"/></circle>
+                <path d="M0 0c-9-10-12-17-12-23a12 12 0 1 1 24 0c0 6-3 13-12 23Z" transform="translate(0 6)" fill="#f26a36"/>
+                <circle cx="0" cy="-17" r="4.6" fill="#fff6ea" transform="translate(0 6)"/>
+              </g>
+            ))}
+          </g>
+        </svg>
+        <div class="float-card" style="left:1rem;bottom:1rem;--k:0px;position:absolute">
+          <img src={img('menu/pandit-chai-special.webp')} alt="" width="46" height="46" loading="lazy" />
+          <div><b>Pandit Chai, Palghar</b><span>Open in Google Maps</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head row-split" style="max-width:none">
+        <div style="max-width:620px">
+          <span class="eyebrow" data-reveal>Gallery</span>
+          <h2 class="h-section" data-reveal>Inside the <em class="accent">Pandit Chai</em> family.</h2>
+        </div>
+        <a class="btn btn--ghost" href={u('/gallery')} data-reveal>Open the gallery <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="masonry">
+        {shots.map((g, i) => (
+          <a class="shot" href={u('/gallery')} data-reveal style={`--d:${i * 70}ms`} aria-label="Open gallery">
+            <img src={img(`gallery/${g.id}.webp`)} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow" data-reveal>What customers say</span>
+        <h2 class="h-section" data-reveal>Warm words, <em class="accent">warmer cups.</em></h2>
+      </div>
+      <Reviews />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
