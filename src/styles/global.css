@@ -152,9 +152,9 @@ em.accent, .accent { font-style: italic; color: var(--orange); font-weight: 500;
   transition: clip-path 0.65s var(--ease); visibility: hidden; overflow-y: auto;
 }
 .drawer.is-open { clip-path: circle(150% at calc(100% - 44px) 36px); visibility: visible; }
-.drawer a.d-link { font-family: var(--font-display); font-size: clamp(1.9rem, 8vw, 2.6rem); font-weight: 600; padding: 0.45rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.drawer a.d-link { font-family: var(--font-display); font-size: clamp(1.25rem, 5vw, 1.6rem); font-weight: 600; padding: 0.7rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
 .drawer a.d-link small { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.18em; color: var(--orange-2); }
-.drawer .d-foot { margin-top: auto; padding-top: 2rem; display: grid; gap: 0.8rem; }
+.drawer .d-foot { margin-top: auto; padding-top: 1.5rem; padding-bottom: 1rem; display: grid; gap: 0.7rem; }
 
 /* ───────── hero (home) ───────── */
 .hero { position: relative; min-height: 100svh; padding-top: calc(var(--header-h) + 2rem); padding-bottom: 5.5rem; display: grid; align-items: center; overflow: hidden; isolation: isolate; }

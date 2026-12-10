@@ -40,7 +40,8 @@ function closeDrawer() {
 }
 function initDrawer() {
   const d = $('#drawer'), b = $('#burger');
-  if (!d || !b) return;
+  if (!d || !b || b.dataset.bound) return;
+  b.dataset.bound = '1';
   b.addEventListener('click', () => {
     const open = !d.classList.contains('is-open');
     d.classList.toggle('is-open', open);
@@ -89,6 +90,8 @@ function initCounters() {
 function initMagnetic() {
   if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   $$('[data-magnetic]').forEach((el) => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
