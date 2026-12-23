@@ -42,9 +42,10 @@ Edit a file on GitHub (pencil icon), commit, and the site rebuilds and republish
 ### Adding outlets and franchises
 
 1. Open `src/data/outlets.json`, copy one block, change the values. Get `lat`/`lng` by right-clicking the shop in Google Maps and clicking the coordinates.
-2. Set `"verified": true`. Only verified outlets are shown to visitors. Entries with `"verified": false` are placeholders and appear only at `/find-a-cafe?demo=1`.
+2. Paste the outlet's Google Maps share link into `maps` (visitors get it as "Open in Google Maps"). If you only have an approximate pin, set `"approx": true` and directions will use the written address instead.
+3. Set `"verified": true`. Only verified outlets are shown to visitors. (`/find-a-cafe?demo=1` also shows unverified ones, for previewing.)
 
-**Prefer a spreadsheet?** Keep the outlets in a Google Sheet (columns `name,type,address,city,state,pincode,lat,lng,phone,hours,verified`), use *File > Share > Publish to web > CSV*, and paste the link into `outletsSheetCsvUrl` in `src/config/site.ts`. The team then edits the sheet and the locator updates without a rebuild.
+**Prefer a spreadsheet?** Keep the outlets in a Google Sheet (columns `name,type,address,city,state,pincode,lat,lng,phone,hours,maps,approx,verified`), use *File > Share > Publish to web > CSV*, and paste the link into `outletsSheetCsvUrl` in `src/config/site.ts`. The team then edits the sheet and the locator updates without a rebuild.
 
 ### The franchise and contact forms
 

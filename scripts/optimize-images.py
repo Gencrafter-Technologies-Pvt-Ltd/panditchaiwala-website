@@ -72,3 +72,29 @@ lg = Image.open(os.path.join(out, "brand", "logo-light.png")).convert("RGBA"); l
 card.paste(lg, (50, 215), lg)
 card.save(os.path.join(out, "brand", "og.jpg"), quality=86)
 print("done, ~", total, "KB of webp")
+
+
+# ───────────────────────── 6. Dec 2026 supplement: real outlet photos, videos, Heera Saini ─────────────────────────
+# Run with the folder that holds the unzipped "website images and details" package:
+#   python scripts/optimize-images.py <assets-dir>     (looks for <assets-dir>/details-zip)
+extra = os.path.join(src, "details-zip")
+if os.path.isdir(extra):
+    import glob, shutil, json
+    from PIL import ImageOps
+    photos = sorted(glob.glob(os.path.join(extra, "outlet-images", "*.jpeg")))
+    sizes = []
+    for n, f in enumerate(photos, 1):
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        p = os.path.join(out, "gallery", f"o{n}.webp")
+        save_webp(im, p, 1200, 80)
+        sizes.append((f"o{n}", *Image.open(p).size))
+    json.dump(sizes, open(os.path.join(extra, "outlet_sizes.json"), "w"))
+    hp = glob.glob(os.path.join(extra, "website images", "heera*"))
+    if hp:
+        save_webp(ImageOps.exif_transpose(Image.open(hp[0])), os.path.join(out, "team", "heera-saini.webp"), 720, 82)
+    for n, v in enumerate(sorted(glob.glob(os.path.join(extra, "outlet-images", "*.mp4"))), 1):
+        shutil.copyfile(v, os.path.join(out, "..", "video", f"outlet-{n}.mp4"))
+        pj = os.path.join(extra, f"poster{n}.jpg")
+        if os.path.exists(pj):
+            save_webp(Image.open(pj), os.path.join(out, "video", f"outlet-{n}.webp"), 800, 80)
+    print("supplement done:", len(photos), "photos")

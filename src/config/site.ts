@@ -12,7 +12,7 @@ export const site = {
 
   contact: {
     phone: '+917020300500',
-    phoneDisplay: '+91 70 20 300 500',
+    phoneDisplay: '70 20 300 500',
     partyPhone: '+917007797662',
     partyPhoneDisplay: '70077 97662',
     whatsapp: '917020300500',
@@ -20,12 +20,12 @@ export const site = {
     // franchise enquiries fall back to this address when no form service is configured
     franchiseEmail: 'info@panditchai.com',
     company: 'Positify SIP LLP',
-    address: '#307, 3rd floor, Bafna Centrum business park, Near SD Kadam School, Palghar, Maharashtra 401404',
+    address: 'Shop No. 21, Bafna Centrum Business Park, Near SD Kadam School, Palghar (West), Maharashtra 401404',
     city: 'Palghar',
     state: 'Maharashtra',
     pincode: '401404',
-    lat: 19.6983,
-    lng: 72.7711,
+    lat: 19.6981,
+    lng: 72.7716,
   },
 
   social: {

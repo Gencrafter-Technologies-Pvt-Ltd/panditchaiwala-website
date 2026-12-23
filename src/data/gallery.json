@@ -1,25 +1,329 @@
 {
-  "_note": "w/h are the pixel size of public/img/gallery/<id>.webp (used to avoid layout shift). cat: launch | team | design.",
+  "_note": "w/h are the pixel size of public/img/gallery/<id>.webp (used to avoid layout shift). cat: outlets | launch | team | design.",
   "items": [
-    { "id": "g3", "w": 819, "h": 1024, "cat": "launch", "alt": "A Pandit Chai outlet opening under an orange, black and white balloon arch" },
-    { "id": "g6", "w": 899, "h": 899, "cat": "launch", "alt": "Customers at the counter of a Pandit Chai outlet on opening day" },
-    { "id": "g11", "w": 1024, "h": 1024, "cat": "design", "alt": "Storefront design of a Pandit Chai cafe with brick pillars and a lit signboard" },
-    { "id": "g9", "w": 768, "h": 1024, "cat": "launch", "alt": "Pandit Chai chai cart framed by a balloon arch" },
-    { "id": "g4", "w": 819, "h": 1024, "cat": "team", "alt": "The Pandit Chai team at an event" },
-    { "id": "g12", "w": 1024, "h": 1024, "cat": "design", "alt": "Cafe interior design with green wall panels and counter seating" },
-    { "id": "g7", "w": 768, "h": 1024, "cat": "launch", "alt": "A Pandit Chai outlet with its glowing signboard on launch day" },
-    { "id": "g13", "w": 1024, "h": 768, "cat": "team", "alt": "A franchise team celebrating beside their Pandit Chai cart" },
-    { "id": "g10", "w": 768, "h": 1024, "cat": "launch", "alt": "A Pandit Chai cart with a Devanagari signboard and balloon arch" },
-    { "id": "g5", "w": 1024, "h": 768, "cat": "launch", "alt": "Inside a newly opened Pandit Chai outlet" },
-    { "id": "g16", "w": 1024, "h": 770, "cat": "team", "alt": "Outlet staff in Pandit Chai uniforms" },
-    { "id": "g1", "w": 1024, "h": 576, "cat": "design", "alt": "Interior design concept for a Pandit Chai cafe" },
-    { "id": "g8", "w": 768, "h": 1024, "cat": "launch", "alt": "Guests at a Pandit Chai opening ceremony" },
-    { "id": "g15", "w": 1024, "h": 770, "cat": "team", "alt": "A Pandit Chai chai cart with its team behind the counter" },
-    { "id": "g17", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe interior concept with warm wood and brick" },
-    { "id": "g2", "w": 1024, "h": 576, "cat": "design", "alt": "Counter and wall-display design for a Pandit Chai cafe" },
-    { "id": "g14", "w": 1024, "h": 768, "cat": "team", "alt": "A franchise team posing at their Pandit Chai cart" },
-    { "id": "g18", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe counter design concept" },
-    { "id": "g19", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe interior concept with a service counter" },
-    { "id": "g20", "w": 1024, "h": 576, "cat": "design", "alt": "Cafe display wall and counter concept" }
+    {
+      "id": "o1",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe with a Marathi signboard, balloon decorations and warm lights at night"
+    },
+    {
+      "id": "o2",
+      "w": 576,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Guests celebrating at a Pandit Chai outlet opening"
+    },
+    {
+      "id": "o3",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe interior decorated with orange and white balloons"
+    },
+    {
+      "id": "o4",
+      "w": 1024,
+      "h": 768,
+      "cat": "outlets",
+      "alt": "Night view of a Pandit Chai outlet with a glowing signboard"
+    },
+    {
+      "id": "o5",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Two men at the counter of a Pandit Chai cafe with a brick wall and menu boards"
+    },
+    {
+      "id": "o6",
+      "w": 576,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe at night with customers standing outside"
+    },
+    {
+      "id": "o7",
+      "w": 576,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe with covered seating and guests in the evening"
+    },
+    {
+      "id": "o8",
+      "w": 576,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe with a lit signboard and busy seating area"
+    },
+    {
+      "id": "o9",
+      "w": 576,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Customers seated outside a Pandit Chai cafe at night"
+    },
+    {
+      "id": "o10",
+      "w": 1024,
+      "h": 768,
+      "cat": "outlets",
+      "alt": "Open-air Pandit Chai seating area with a menu board and hanging plants"
+    },
+    {
+      "id": "o11",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Wooden pergola seating with hanging lights at a Pandit Chai cafe"
+    },
+    {
+      "id": "o12",
+      "w": 900,
+      "h": 1200,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe entrance with an orange balloon arch and lawn seating"
+    },
+    {
+      "id": "o13",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai chai cart and counter under a pergola at night"
+    },
+    {
+      "id": "o14",
+      "w": 900,
+      "h": 1200,
+      "cat": "outlets",
+      "alt": "Balloon arch, garden seating and a lit Pandit Chai signboard"
+    },
+    {
+      "id": "o15",
+      "w": 1024,
+      "h": 768,
+      "cat": "outlets",
+      "alt": "Pandit Chai menu boards and counter lit up at night"
+    },
+    {
+      "id": "o16",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai outlet with a balloon arch on a busy street at night"
+    },
+    {
+      "id": "o17",
+      "w": 1024,
+      "h": 768,
+      "cat": "outlets",
+      "alt": "Glowing Pandit Chai signboard above a cafe terrace"
+    },
+    {
+      "id": "o18",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai outlet with a Devanagari signboard and string lights"
+    },
+    {
+      "id": "o19",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "A visitor outside a Pandit Chai cafe lit with string lights"
+    },
+    {
+      "id": "o20",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe with a Kannada signboard and festive lights"
+    },
+    {
+      "id": "o21",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai Tea and Coffee counter with a Kannada signboard"
+    },
+    {
+      "id": "o22",
+      "w": 768,
+      "h": 1024,
+      "cat": "outlets",
+      "alt": "Pandit Chai cafe with a Kannada signboard and guests seated on opening evening"
+    },
+    {
+      "id": "g3",
+      "w": 819,
+      "h": 1024,
+      "cat": "launch",
+      "alt": "A Pandit Chai outlet opening under an orange, black and white balloon arch"
+    },
+    {
+      "id": "g6",
+      "w": 899,
+      "h": 899,
+      "cat": "launch",
+      "alt": "Customers at the counter of a Pandit Chai outlet on opening day"
+    },
+    {
+      "id": "g11",
+      "w": 1024,
+      "h": 1024,
+      "cat": "design",
+      "alt": "Storefront design of a Pandit Chai cafe with brick pillars and a lit signboard"
+    },
+    {
+      "id": "g9",
+      "w": 768,
+      "h": 1024,
+      "cat": "launch",
+      "alt": "Pandit Chai chai cart framed by a balloon arch"
+    },
+    {
+      "id": "g4",
+      "w": 819,
+      "h": 1024,
+      "cat": "team",
+      "alt": "The Pandit Chai team at an event"
+    },
+    {
+      "id": "g12",
+      "w": 1024,
+      "h": 1024,
+      "cat": "design",
+      "alt": "Cafe interior design with green wall panels and counter seating"
+    },
+    {
+      "id": "g7",
+      "w": 768,
+      "h": 1024,
+      "cat": "launch",
+      "alt": "A Pandit Chai outlet with its glowing signboard on launch day"
+    },
+    {
+      "id": "g13",
+      "w": 1024,
+      "h": 768,
+      "cat": "team",
+      "alt": "A franchise team celebrating beside their Pandit Chai cart"
+    },
+    {
+      "id": "g10",
+      "w": 768,
+      "h": 1024,
+      "cat": "launch",
+      "alt": "A Pandit Chai cart with a Devanagari signboard and balloon arch"
+    },
+    {
+      "id": "g5",
+      "w": 1024,
+      "h": 768,
+      "cat": "launch",
+      "alt": "Inside a newly opened Pandit Chai outlet"
+    },
+    {
+      "id": "g16",
+      "w": 1024,
+      "h": 770,
+      "cat": "team",
+      "alt": "Outlet staff in Pandit Chai uniforms"
+    },
+    {
+      "id": "g1",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Interior design concept for a Pandit Chai cafe"
+    },
+    {
+      "id": "g8",
+      "w": 768,
+      "h": 1024,
+      "cat": "launch",
+      "alt": "Guests at a Pandit Chai opening ceremony"
+    },
+    {
+      "id": "g15",
+      "w": 1024,
+      "h": 770,
+      "cat": "team",
+      "alt": "A Pandit Chai chai cart with its team behind the counter"
+    },
+    {
+      "id": "g17",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Cafe interior concept with warm wood and brick"
+    },
+    {
+      "id": "g2",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Counter and wall-display design for a Pandit Chai cafe"
+    },
+    {
+      "id": "g14",
+      "w": 1024,
+      "h": 768,
+      "cat": "team",
+      "alt": "A franchise team posing at their Pandit Chai cart"
+    },
+    {
+      "id": "g18",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Cafe counter design concept"
+    },
+    {
+      "id": "g19",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Cafe interior concept with a service counter"
+    },
+    {
+      "id": "g20",
+      "w": 1024,
+      "h": 576,
+      "cat": "design",
+      "alt": "Cafe display wall and counter concept"
+    }
+  ],
+  "videos": [
+    {
+      "src": "outlet-1.mp4",
+      "poster": "outlet-1.webp",
+      "w": 576,
+      "h": 1024,
+      "label": "Outlet video 1"
+    },
+    {
+      "src": "outlet-2.mp4",
+      "poster": "outlet-2.webp",
+      "w": 576,
+      "h": 1024,
+      "label": "Outlet video 2"
+    },
+    {
+      "src": "outlet-3.mp4",
+      "poster": "outlet-3.webp",
+      "w": 576,
+      "h": 1024,
+      "label": "Outlet video 3"
+    },
+    {
+      "src": "outlet-4.mp4",
+      "poster": "outlet-4.webp",
+      "w": 352,
+      "h": 624,
+      "label": "Outlet video 4"
+    }
   ]
 }

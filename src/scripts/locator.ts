@@ -3,7 +3,7 @@ import 'leaflet/dist/leaflet.css';
 
 type Outlet = {
   id: string; name: string; type: string; address: string; city: string; state: string; pincode: string;
-  lat: number; lng: number; phone?: string; hours?: string; verified: boolean; dist?: number;
+  lat: number; lng: number; phone?: string; hours?: string; maps?: string; approx?: boolean; verified: boolean; dist?: number;
 };
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
@@ -36,7 +36,7 @@ function parseCsv(text: string): Outlet[] {
     const g = (k: string) => (r[head.indexOf(k)] ?? '').trim();
     return {
       id: g('id') || `sheet-${i}`, name: g('name'), type: g('type') || 'Cafe', address: g('address'), city: g('city'), state: g('state'),
-      pincode: g('pincode'), lat: parseFloat(g('lat')), lng: parseFloat(g('lng')), phone: g('phone'), hours: g('hours'),
+      pincode: g('pincode'), lat: parseFloat(g('lat')), lng: parseFloat(g('lng')), phone: g('phone'), hours: g('hours'), maps: g('maps'), approx: /^(true|yes|1|y)$/i.test(g('approx')),
       verified: /^(true|yes|1|y)$/i.test(g('verified')),
     };
   }).filter((o) => o.name && Number.isFinite(o.lat) && Number.isFinite(o.lng));
@@ -81,9 +81,11 @@ async function init() {
     markers.set(o.id, m);
   });
 
-  const mapsUrl = (o: Outlet) => `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
-  const dirUrl = (o: Outlet) => `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
-  const gEmbed = (o: Outlet) => `https://www.google.com/maps?q=${o.lat},${o.lng}&z=16&output=embed`;
+  // An outlet whose pin is only approximate sends people to its written address instead of the pin.
+  const where = (o: Outlet) => (o.approx ? encodeURIComponent(`Pandit Chai, ${[o.address, o.city, o.state, o.pincode].filter(Boolean).join(', ')}`) : `${o.lat},${o.lng}`);
+  const mapsUrl = (o: Outlet) => o.maps || `https://www.google.com/maps/search/?api=1&query=${where(o)}`;
+  const dirUrl = (o: Outlet) => `https://www.google.com/maps/dir/?api=1&destination=${where(o)}&travelmode=driving`;
+  const gEmbed = (o: Outlet) => `https://www.google.com/maps?q=${where(o)}&z=16&output=embed`;
 
   function renderChips() {
     const states = [...new Set(all.map((o) => o.state).filter(Boolean))].sort();
