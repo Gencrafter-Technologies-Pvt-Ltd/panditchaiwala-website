@@ -11,16 +11,16 @@ const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Menu', name: `${site.name} menu`,
   hasMenuSection: categories.map((c) => ({
     '@type': 'MenuSection', name: c.name,
-    hasMenuItem: c.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc, offers: { '@type': 'Offer', price: String(i.sizes ? Math.min(...Object.values(i.sizes)) : i.price), priceCurrency: 'INR' } })),
+    hasMenuItem: c.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.desc })),
   })),
 };
 ---
-<Base title="Menu" description={`The full Pandit Chai menu: kulhad chai, coffee, shakes, Maggi, sandwiches, momos and combos, from ₹20. ${total} items.`} jsonLd={jsonLd}>
+<Base title="Menu" description={`The full Pandit Chai menu: kulhad chai, coffee, shakes, Maggi, sandwiches, momos and combos. ${total} items.`} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow" data-reveal>Our menu</span>
       <h1 class="h-display" data-reveal>Every cup. <em class="accent">Every bite.</em></h1>
-      <p class="lead" data-reveal>{total} items, from a ₹20 jaggery chai to momos and milkshakes. Hot, cold and everything that goes with chai.</p>
+      <p class="lead" data-reveal>{total} items, from jaggery chai to momos and milkshakes. Hot, cold and everything that goes with chai.</p>
     </div>
   </section>
 
@@ -54,7 +54,7 @@ const jsonLd = {
       <div class="menu-note" data-reveal>
         <div>
           <b>Planning a party or an office order?</b>
-          <p class="muted" style="font-size:.92rem">Call us for bulk and party orders. Prices shown are from our standard menu board and may vary slightly by outlet.</p>
+          <p class="muted" style="font-size:.92rem">Call us for bulk and party orders. The menu may vary slightly by outlet.</p>
         </div>
         <a class="btn" href={`tel:${site.contact.partyPhone}`}><Icon name="phone" /> {site.contact.partyPhoneDisplay}</a>
       </div>

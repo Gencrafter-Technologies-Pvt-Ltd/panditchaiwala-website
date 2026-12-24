@@ -81,18 +81,23 @@ extra = os.path.join(src, "details-zip")
 if os.path.isdir(extra):
     import glob, shutil, json
     from PIL import ImageOps
+    from blur_boards import BOARDS, blur
     photos = sorted(glob.glob(os.path.join(extra, "outlet-images", "*.jpeg")))
     sizes = []
     for n, f in enumerate(photos, 1):
         im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         p = os.path.join(out, "gallery", f"o{n}.webp")
         save_webp(im, p, 1200, 80)
+        if f"o{n}" in BOARDS:
+            blur(f"o{n}", p)  # menu boards show prices; the site shows none
         sizes.append((f"o{n}", *Image.open(p).size))
     json.dump(sizes, open(os.path.join(extra, "outlet_sizes.json"), "w"))
     hp = glob.glob(os.path.join(extra, "website images", "heera*"))
     if hp:
         save_webp(ImageOps.exif_transpose(Image.open(hp[0])), os.path.join(out, "team", "heera-saini.webp"), 720, 82)
     for n, v in enumerate(sorted(glob.glob(os.path.join(extra, "outlet-images", "*.mp4"))), 1):
+        if n == 2:
+            continue  # close-up of the menu board, with prices
         shutil.copyfile(v, os.path.join(out, "..", "video", f"outlet-{n}.mp4"))
         pj = os.path.join(extra, f"poster{n}.jpg")
         if os.path.exists(pj):

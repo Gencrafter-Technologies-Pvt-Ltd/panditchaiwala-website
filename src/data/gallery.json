@@ -305,25 +305,18 @@
       "label": "Outlet video 1"
     },
     {
-      "src": "outlet-2.mp4",
-      "poster": "outlet-2.webp",
-      "w": 576,
-      "h": 1024,
-      "label": "Outlet video 2"
-    },
-    {
       "src": "outlet-3.mp4",
       "poster": "outlet-3.webp",
       "w": 576,
       "h": 1024,
-      "label": "Outlet video 3"
+      "label": "Outlet video 2"
     },
     {
       "src": "outlet-4.mp4",
       "poster": "outlet-4.webp",
       "w": 352,
       "h": 624,
-      "label": "Outlet video 4"
+      "label": "Outlet video 3"
     }
   ]
 }

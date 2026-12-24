@@ -6,7 +6,7 @@ import Stats from '../components/Stats.astro';
 import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { u, img } from '../lib/url';
-import { byName, priceText } from '../lib/menu';
+import { byName } from '../lib/menu';
 import content from '../data/content.json';
 import gallery from '../data/gallery.json';
 
@@ -43,7 +43,7 @@ const shots = ['o12', 'g11', 'o20', 'o4', 'g9', 'o6'].map((id) => gallery.items.
         {floats.map((f, i) => (
           <div class={`float-card fc-${i + 1}`}>
             <img src={img(`menu/${f.image}.webp`)} alt="" width="46" height="46" loading="eager" />
-            <div><b>{f.name}</b><span>{priceText(f)}</span></div>
+            <div><b>{f.name}</b></div>
           </div>
         ))}
       </div>
@@ -89,7 +89,7 @@ const shots = ['o12', 'g11', 'o20', 'o4', 'g9', 'o6'].map((id) => gallery.items.
       <div class="section-head row-split" style="max-width:none">
         <div style="max-width:640px">
           <span class="eyebrow" data-reveal>From our menu</span>
-          <h2 class="h-section" data-reveal>Brewed fresh. <em class="accent">Priced for every day.</em></h2>
+          <h2 class="h-section" data-reveal>Brewed fresh. <em class="accent">Made for every day.</em></h2>
         </div>
         <a class="btn btn--ghost" href={u('/menu')} data-reveal>See the full menu <Icon name="arrow" class="arrow" /></a>
       </div>

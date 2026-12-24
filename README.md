@@ -35,7 +35,7 @@ Everything editable lives in two places.
 
 **`src/config/site.ts`** - phone numbers, e-mail, address, social links, the headline figures, form and sheet settings.
 
-**`src/data/*.json`** - `menu.json` (items and prices), `outlets.json`, `testimonials.json`, `faqs.json`, `gallery.json`, `content.json` (models, journey steps, team, goals).
+**`src/data/*.json`** - `menu.json` (menu items), `outlets.json`, `testimonials.json`, `faqs.json`, `gallery.json`, `content.json` (models, journey steps, team, goals).
 
 Edit a file on GitHub (pencil icon), commit, and the site rebuilds and republishes.
 

@@ -1,6 +1,6 @@
 ---
 import { img } from '../lib/url';
-import { type Item, priceText } from '../lib/menu';
+import { type Item } from '../lib/menu';
 interface Props { item: Item; eager?: boolean; }
 const { item, eager = false } = Astro.props;
 ---
@@ -10,14 +10,11 @@ const { item, eager = false } = Astro.props;
     <img src={img(`menu/${item.image}.webp`)} alt={item.name} width="640" height="640" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
   <div class="dish__body">
-    <div class="dish__top">
-      <h3 class="dish__name">{item.name}</h3>
-      {!item.sizes && <span class="dish__price">{priceText(item)}</span>}
-    </div>
+    <h3 class="dish__name">{item.name}</h3>
     <p class="dish__desc">{item.desc}</p>
     {item.sizes && (
-      <div class="dish__sizes" aria-label="Sizes and prices">
-        {Object.entries(item.sizes).map(([k, v]) => <span>{k}<b>₹{v}</b></span>)}
+      <div class="dish__sizes" aria-label="Sizes">
+        {item.sizes.map((k) => <span>{k}</span>)}
       </div>
     )}
   </div>
