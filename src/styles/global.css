@@ -461,7 +461,9 @@ textarea.input { min-height: 120px; resize: vertical; }
 .socials a { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: all 0.3s var(--ease); }
 .socials a:hover { background: var(--orange); border-color: var(--orange); color: #fff; transform: translateY(-3px); }
 .socials svg { width: 19px; height: 19px; }
-.footer-bottom { margin-top: 3.5rem; padding-block: 1.6rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted-2); font-size: 0.82rem; }
+.footer-bottom { margin-top: 3.5rem; padding-block: 1.6rem 1.2rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted-2); font-size: 0.82rem; }
+.footer-credit { border-top: 1px solid var(--line); padding-block: 1.1rem 1.4rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.35rem 2rem; text-align: center; color: var(--muted-2); font-size: 0.82rem; }
+.footer-credit b { color: var(--orange-2); font-weight: 700; }
 .wordmark { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(4rem, 17vw, 15rem); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,246,234,.09); text-align: center; margin-top: 2rem; user-select: none; white-space: nowrap; overflow: hidden; }
 
 /* mobile sticky bar */
